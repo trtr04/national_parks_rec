@@ -15,6 +15,7 @@ the database consistent with the source API.
 import datetime as dt
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     Date,
     DateTime,
@@ -161,3 +162,84 @@ class ParkFeatures(Base):
     __table_args__ = (
         CheckConstraint("campground_count >= 0", name="ck_pf_campgrounds_nonneg"),
     )
+
+
+class Trail(Base):
+    """One curated day hike. Filled from the trail catalog by scripts/load_trails.py."""
+
+    __tablename__ = "trails"
+
+    trail_id: Mapped[str] = mapped_column(String(60), primary_key=True)  # e.g. MORA_NISQUALLY_VISTA
+    park_code: Mapped[str] = mapped_column(
+        String(10), ForeignKey("parks.park_code", ondelete="CASCADE"), nullable=False
+    )
+    trail_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    area: Mapped[str | None] = mapped_column(String(120))
+    distance_miles: Mapped[float | None] = mapped_column(Float)
+    elevation_gain_ft: Mapped[float | None] = mapped_column(Float)
+    estimated_hours: Mapped[float | None] = mapped_column(Float)
+    nps_duration_text: Mapped[str | None] = mapped_column(String(120))
+    difficulty: Mapped[str | None] = mapped_column(String(10))  # project rule, not an NPS rating
+    route_type: Mapped[str | None] = mapped_column(String(30))
+    scenery_tags: Mapped[list] = mapped_column(JSON, nullable=False)
+    designation: Mapped[str | None] = mapped_column(String(200))
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
+    summary: Mapped[str | None] = mapped_column(Text)
+    description: Mapped[str | None] = mapped_column(Text)
+    alert: Mapped[str | None] = mapped_column(Text)
+    seasons: Mapped[list] = mapped_column(JSON, nullable=False)
+    source_url: Mapped[str | None] = mapped_column(String(500))
+    last_verified: Mapped[dt.date | None] = mapped_column(Date)
+    geometry_verified: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    geometry_status: Mapped[str | None] = mapped_column(String(40))
+    attribute_note: Mapped[str | None] = mapped_column(Text)
+
+    __table_args__ = (
+        CheckConstraint("difficulty IS NULL OR difficulty IN ('Easy', 'Moderate', 'Hard')",
+                        name="ck_trails_difficulty"),
+        Index("ix_trails_park_code", "park_code"),
+    )
+
+
+class TrailPhoto(Base):
+    """A candidate or approved photo. The API only returns approved photos with a known license."""
+
+    __tablename__ = "trail_photos"
+
+    photo_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    trail_id: Mapped[str] = mapped_column(
+        String(60), ForeignKey("trails.trail_id", ondelete="CASCADE"), nullable=False
+    )
+    remote_url: Mapped[str] = mapped_column(String(500), nullable=False)
+    sort_order: Mapped[int] = mapped_column(Integer, nullable=False)
+    is_cover: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    alt_text: Mapped[str | None] = mapped_column(Text)
+    caption: Mapped[str | None] = mapped_column(Text)
+    credit: Mapped[str | None] = mapped_column(String(300))
+    source_url: Mapped[str | None] = mapped_column(String(500))
+    license_type: Mapped[str] = mapped_column(String(30), nullable=False)
+    license_url: Mapped[str | None] = mapped_column(String(500))
+    review_status: Mapped[str] = mapped_column(String(20), nullable=False)
+
+    __table_args__ = (Index("ix_trail_photos_trail_id", "trail_id"),)
+
+
+class TrailRoute(Base):
+    """One provisional route line per hike, as GeoJSON geometry (longitude, latitude)."""
+
+    __tablename__ = "trail_routes"
+
+    trail_id: Mapped[str] = mapped_column(
+        String(60), ForeignKey("trails.trail_id", ondelete="CASCADE"), primary_key=True
+    )
+    geometry: Mapped[dict] = mapped_column(JSON, nullable=False)
+    validation_status: Mapped[str] = mapped_column(String(40), nullable=False)
+    geometry_verified: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    geometry_source: Mapped[str | None] = mapped_column(String(200))
+    geometry_source_url: Mapped[str | None] = mapped_column(String(500))
+    source_objectids: Mapped[list] = mapped_column(JSON, nullable=False)
+    line_miles: Mapped[float | None] = mapped_column(Float)
+    official_distance_miles: Mapped[float | None] = mapped_column(Float)
+    connected_component_count: Mapped[int | None] = mapped_column(Integer)
+    route_note: Mapped[str | None] = mapped_column(Text)

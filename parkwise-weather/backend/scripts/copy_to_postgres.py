@@ -23,14 +23,22 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.database.connection import Base, build_engine, normalize_database_url
-from app.database.models import Park, ParkFeatures, WeatherHistory
+from app.database.models import Park, ParkFeatures, Trail, TrailPhoto, TrailRoute, WeatherHistory
 from app.database.upsert import upsert_rows
 
 logger = logging.getLogger("parkwise.copy")
 
 # 5,000 rows x 8 columns stays well under PostgreSQL's 65,535 parameters per statement.
 BATCH_ROWS = 5000
-TABLES = [(Park, ["park_code"]), (WeatherHistory, ["park_code", "date"]), (ParkFeatures, ["park_code"])]
+# Parents first, so foreign keys hold.
+TABLES = [
+    (Park, ["park_code"]),
+    (WeatherHistory, ["park_code", "date"]),
+    (ParkFeatures, ["park_code"]),
+    (Trail, ["trail_id"]),
+    (TrailPhoto, ["photo_id"]),
+    (TrailRoute, ["trail_id"]),
+]
 
 
 def redact(url: str) -> str:

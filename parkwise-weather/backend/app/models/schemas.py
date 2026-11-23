@@ -9,6 +9,7 @@ FastAPI uses these to
 
 import datetime as dt
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -150,3 +151,17 @@ class ParkRecommendRequest(BaseModel):
     amenities: list[str] = Field(default_factory=list, max_length=7, examples=[["campground"]])
     include_poor_weather: bool = Field(False, description="Also rank parks whose weather that month is Poor")
     limit: int = Field(6, ge=1, le=63)
+
+
+# ---------- Trail recommendation request ----------
+
+class TrailRecommendRequest(BaseModel):
+    """What a hiker wants within one park."""
+
+    park_code: str = Field(min_length=2, max_length=10, examples=["mora"])
+    max_difficulty: Literal["Easy", "Moderate", "Hard"] = Field(description="Hardest level accepted")
+    time_bucket: Literal["up_to_2", "2_to_4", "over_4"] = Field(description="Time available to hike")
+    scenery: list[Literal["mountain_views", "waterfalls", "lakes", "forests", "wildflowers"]] = Field(
+        default_factory=list, max_length=5, examples=[["lakes", "mountain_views"]]
+    )
+    limit: int = Field(3, ge=1, le=50)

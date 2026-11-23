@@ -4,7 +4,13 @@ Trail discovery prototype for Mount Rainier National Park. See
 `ParkMatch_PRD_v0.1_EN.md` for scope and `docs/geometry_pipeline.md` for the
 route-geometry workflow.
 
-## Run the app
+## Repository
+
+- `parkwise-weather/`: the React + FastAPI website (park recommender and weather)
+- `app.py`, `src/`, `scripts/`, `config/`, `data/`: the Streamlit trail prototype
+- `EDA/`: exploratory analysis
+
+## Run the trail prototype
 
 ```bash
 pip install -r requirements.txt
@@ -18,7 +24,7 @@ python3 scripts/fetch_nps_content.py   # raw NPS API records -> data/raw/nps_api
 python3 scripts/fetch_wa_trails.py     # Washington trail lines -> data/raw/
 python3 scripts/build_routes.py        # one route line per hike -> data/processed/
 python3 scripts/build_catalog.py       # parks, trails, photos -> data/processed/
-python3 -m pytest
+python3 -m pytest tests
 ```
 
 `fetch_nps_content.py` reads the `NPS_API_KEY` environment variable and falls

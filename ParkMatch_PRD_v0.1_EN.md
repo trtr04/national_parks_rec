@@ -112,11 +112,8 @@ Nationwide complete-hike coverage; accounts, reviews, and saved lists; turn-by-t
 
 ### 3.4 Route geometry pipeline 🟡
 
-- Downloaded MORA line geometry from the NPS public FeatureServer (204 features) and the NPMap MORA trail overlay (305 features) into `data/raw/`; see `docs/geometry_pipeline.md`.
-- Built candidate maps for Nisqually Vista, Naches Peak Loop, and Skyline Loop (`outputs/maps/`). Name matching finds candidates; it does not prove route membership.
-- **One of three pilot routes is mapped:** Nisqually Vista is exported to `data/processed/trail_routes.geojson` with status `provisional_open_loop` and `geometry_verified = false`. Its four segments form one connected piece but no closed loop (the nearest open endpoints are about 47 m apart), and the mapped length is 0.74 mi against an official 1.2 mi.
-- Naches Peak Loop and Skyline Loop have candidate segments only; no route mapping yet.
-- `trails.csv` is now the source of truth for route attributes (see 3.5). `config/route_mappings.json` still carries its own copy of the Nisqually Vista distance, gain, and duration; those duplicate fields should be removed so the mapping only lists which segments make up a route.
+- The first pipeline used the NPS public FeatureServer and NPMap overlay to find candidate segments. It has been replaced by the Washington State Trails Database workflow in `docs/geometry_pipeline.md`; its scripts, candidate maps, and raw data remain in Git history at commit `f1193ad`.
+- All 10 curated hikes have provisional route lines (see 3.5). `trails.csv` is the source of truth for route attributes.
 
 ### 3.5 Working prototype 🟡
 
@@ -233,28 +230,27 @@ One route may have multiple photo records, but the app shows **at most three per
 
 ```text
 national_parks_rec/
-├── app.py                      # Streamlit prototype
+├── parkwise-weather/           # React + FastAPI website
+├── app.py                      # Streamlit trail prototype
 ├── requirements.txt
 ├── config/
-│   ├── trail_catalog.json      # curated hikes and hand-read attributes
-│   ├── route_candidates.json
-│   └── route_mappings.json     # which GIS segments make up a route
+│   └── trail_catalog.json      # curated hikes, attributes, and route segments
 ├── data/
 │   ├── raw/
 │   │   ├── nps_api/            # unchanged NPS API responses
-│   │   └── *.geojson           # MORA trail segments and overlay
+│   │   └── wa_rco_trails_mora.geojson  # Washington trail segments
 │   └── processed/
 │       ├── parks.csv
 │       ├── park_photos.csv
 │       ├── trails.csv
 │       ├── trail_photos.csv
-│       └── trail_routes.geojson
+│       ├── trail_routes.geojson
+│       └── route_checks.csv
 ├── scripts/                    # fetch and build steps
 ├── src/parkmatch/
 │   ├── catalog.py              # table loading, join checks, difficulty rule
 │   ├── recommender.py
-│   ├── geometry.py
-│   └── arcgis.py, nps_carto.py, candidates.py
+│   └── geometry.py
 ├── tests/
 ├── docs/geometry_pipeline.md
 └── EDA/trail/                  # national trail-attribute EDA

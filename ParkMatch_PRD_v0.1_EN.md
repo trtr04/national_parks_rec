@@ -90,7 +90,7 @@ Nationwide complete-hike coverage; accounts, reviews, and saved lists; turn-by-t
 
 - Tried ArcGIS offset pagination using `resultOffset` and `resultRecordCount`; the server intermittently returned application-level `code: 500` / `Error performing query operation` after some batches.
 - Investigated smaller batches and switched to retrieving IDs with `returnIdsOnly=true`, followed by small `objectIds` queries with delays, retries, and per-batch JSON files.
-- **Checkpoint as of November 13, 2026:** `trail/trail_batches/` contains **314 saved batches**, and the combined `trail/nps_trails_partial.csv` holds **31,377 rows with 31,377 distinct `OBJECTID` values**. This exactly matches the 31,377 features counted earlier, so the attribute download is complete as of that count; a fresh `returnCountOnly` check against the live service has not been rerun, and the file name still says "partial".
+- **Checkpoint as of November 13, 2026:** `EDA/trail/trail_batches/` contains **314 saved batches**, and the combined `trail/nps_trails_partial.csv` holds **31,377 rows with 31,377 distinct `OBJECTID` values**. This exactly matches the 31,377 features counted earlier, so the attribute download is complete as of that count; a fresh `returnCountOnly` check against the live service has not been rerun, and the file name still says "partial".
 - The initial saved attributes were requested using `returnGeometry=false`; therefore these files **do not contain the line geometry needed to draw routes**.
 - Proposed local workflow: combine saved JSON attributes into a Pandas DataFrame, validate unique `OBJECTID` values, retain raw files, and save a separate cleaned CSV.
 
@@ -257,7 +257,7 @@ national_parks_rec/
 │   └── arcgis.py, nps_carto.py, candidates.py
 ├── tests/
 ├── docs/geometry_pipeline.md
-└── trail/                      # national trail-attribute EDA
+└── EDA/trail/                  # national trail-attribute EDA
 ```
 
 **Data practices:** Never overwrite raw data; normalize field names and distance units in processed data; preserve source references and missing values; enforce stable IDs; check join integrity across CSV and GeoJSON before display.

@@ -275,7 +275,12 @@ function ParkCard({ park, rank, weights, activity }) {
               </a>
             )}
             {park.trail_guide && (
-              <span className="rounded-lg bg-ochre-soft px-3 py-1.5 font-medium text-ochre">Trail guide available</span>
+              <Link
+                to={`/trails?park=${park.park_code}`}
+                className="rounded-lg bg-ochre-soft px-3 py-1.5 font-medium text-ochre hover:bg-ochre/20"
+              >
+                Trail guide →
+              </Link>
             )}
           </div>
         </div>

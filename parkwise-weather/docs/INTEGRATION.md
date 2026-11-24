@@ -39,6 +39,12 @@ machine-readable OpenAPI schema at `/openapi.json` (use it to generate a typed c
 | GET | `/api/weather/seasonal/{park_code}` | Monthly averages straight from the historical data |
 | GET | `/api/weather/history/{park_code}?start_date=&end_date=` | Daily observations (max 3 years per call) |
 | GET | `/api/models/performance` | Model accuracy, for an "about the data" page |
+| GET | `/api/recommend/options` | Choices the park recommender understands (cities, scenery, wildlife, amenities) |
+| POST | `/api/recommend/parks` | Rank all parks for a month, activity and preferences, with reasons (see `app/services/park_recommender.py`) |
+| GET | `/api/parks/{park_code}/trails?include_routes=` | A park's curated trails; `include_routes=true` adds GeoJSON lines for a map |
+| GET | `/api/trails/{trail_id}` | One trail with photos and its provisional route line |
+| GET | `/api/trails/options` | Choices the trail recommender understands |
+| POST | `/api/trails/recommend` | Top hikes in a park for difficulty, time and scenery, with reasons |
 
 ### `GET /api/weather/predict`
 

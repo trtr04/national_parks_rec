@@ -77,3 +77,93 @@ CREATE TABLE IF NOT EXISTS weather_predictions (
 
 CREATE INDEX IF NOT EXISTS ix_weather_predictions_park_target
     ON weather_predictions (park_code, target_date);
+
+-- ---------------------------------------------------------------------
+-- 4. park_features — what each park offers, for the park recommender
+--    Filled by scripts/load_park_features.py from the NPS API. Topics and
+--    activities keep NPS's own names; the recommender maps them to the
+--    scenery and wildlife choices users see.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS park_features (
+    park_code                 VARCHAR(10)  PRIMARY KEY REFERENCES parks(park_code) ON DELETE CASCADE,
+    topics                    JSON         NOT NULL,   -- list of NPS topic names
+    activities                JSON         NOT NULL,   -- list of NPS activity names
+    campground_count          INTEGER      NOT NULL DEFAULT 0,
+    campgrounds_with_showers  INTEGER      NOT NULL DEFAULT 0,
+    campground_open_months    JSON,                    -- 12 counts, Jan first: campgrounds open most of each month
+    visitor_center_count      INTEGER,                 -- NULL = not loaded
+    vehicle_fee_usd           DOUBLE PRECISION,        -- NULL = NPS lists no private-vehicle fee
+    nps_url                   VARCHAR(300),
+    image_url                 VARCHAR(500),
+    image_alt                 TEXT,
+    image_credit              VARCHAR(300),
+    updated_at                TIMESTAMPTZ  DEFAULT now(),
+    CONSTRAINT ck_pf_campgrounds_nonneg CHECK (campground_count >= 0)
+);
+
+-- ---------------------------------------------------------------------
+-- 5. trails — curated day hikes, filled by scripts/load_trails.py
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS trails (
+    trail_id           VARCHAR(60)  PRIMARY KEY,
+    park_code          VARCHAR(10)  NOT NULL REFERENCES parks(park_code) ON DELETE CASCADE,
+    trail_name         VARCHAR(200) NOT NULL,
+    area               VARCHAR(120),
+    distance_miles     DOUBLE PRECISION,
+    elevation_gain_ft  DOUBLE PRECISION,
+    estimated_hours    DOUBLE PRECISION,
+    nps_duration_text  VARCHAR(120),
+    difficulty         VARCHAR(10),            -- project rule, not an NPS rating
+    route_type         VARCHAR(30),
+    scenery_tags       JSON         NOT NULL,
+    designation        VARCHAR(200),
+    latitude           DOUBLE PRECISION,
+    longitude          DOUBLE PRECISION,
+    summary            TEXT,
+    description        TEXT,
+    alert              TEXT,
+    seasons            JSON         NOT NULL,
+    source_url         VARCHAR(500),
+    last_verified      DATE,
+    geometry_verified  BOOLEAN      NOT NULL DEFAULT FALSE,
+    geometry_status    VARCHAR(40),
+    attribute_note     TEXT,
+    CONSTRAINT ck_trails_difficulty CHECK (difficulty IS NULL OR difficulty IN ('Easy', 'Moderate', 'Hard'))
+);
+CREATE INDEX IF NOT EXISTS ix_trails_park_code ON trails (park_code);
+
+-- ---------------------------------------------------------------------
+-- 6. trail_photos — the API returns only approved, known-license photos
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS trail_photos (
+    photo_id       VARCHAR(80)  PRIMARY KEY,
+    trail_id       VARCHAR(60)  NOT NULL REFERENCES trails(trail_id) ON DELETE CASCADE,
+    remote_url     VARCHAR(500) NOT NULL,
+    sort_order     INTEGER      NOT NULL,
+    is_cover       BOOLEAN      NOT NULL DEFAULT FALSE,
+    alt_text       TEXT,
+    caption        TEXT,
+    credit         VARCHAR(300),
+    source_url     VARCHAR(500),
+    license_type   VARCHAR(30)  NOT NULL,
+    license_url    VARCHAR(500),
+    review_status  VARCHAR(20)  NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_trail_photos_trail_id ON trail_photos (trail_id);
+
+-- ---------------------------------------------------------------------
+-- 7. trail_routes — one provisional GeoJSON route line per hike
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS trail_routes (
+    trail_id                   VARCHAR(60)  PRIMARY KEY REFERENCES trails(trail_id) ON DELETE CASCADE,
+    geometry                   JSON         NOT NULL,
+    validation_status          VARCHAR(40)  NOT NULL,
+    geometry_verified          BOOLEAN      NOT NULL DEFAULT FALSE,
+    geometry_source            VARCHAR(200),
+    geometry_source_url        VARCHAR(500),
+    source_objectids           JSON         NOT NULL,
+    line_miles                 DOUBLE PRECISION,
+    official_distance_miles    DOUBLE PRECISION,
+    connected_component_count  INTEGER,
+    route_note                 TEXT
+);

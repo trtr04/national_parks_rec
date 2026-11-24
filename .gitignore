@@ -3,4 +3,4 @@ __pycache__/
 .pytest_cache/
 .venv/
 .claude/
-trail/trail_batches/
+EDA/trail/trail_batches/

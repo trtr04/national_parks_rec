@@ -9,6 +9,7 @@ FastAPI uses these to
 
 import datetime as dt
 from enum import Enum
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -133,3 +134,34 @@ class CompareRequest(BaseModel):
     park_codes: list[str] = Field(min_length=2, max_length=5, examples=[["yose", "zion"]])
     date: dt.date
     activity: Activity = Activity.hiking
+
+
+# ---------- Park recommendation request ----------
+
+class ParkRecommendRequest(BaseModel):
+    """What the traveller wants. Every preference except month is optional."""
+
+    month: int = Field(ge=1, le=12, examples=[7], description="Travel month, 1–12")
+    activity: Activity = Activity.hiking
+    origin: str | None = Field(None, examples=["Seattle, WA"], description="A city from /recommend/options")
+    max_miles: float | None = Field(None, gt=0, le=10000, description="Straight-line miles from origin")
+    temperature: str | None = Field(None, examples=["mild"], description="cool, mild or warm")
+    scenery: list[str] = Field(default_factory=list, max_length=13, examples=[["mountains", "lakes_rivers"]])
+    wildlife: list[str] = Field(default_factory=list, max_length=10, examples=[["elk"]])
+    amenities: list[str] = Field(default_factory=list, max_length=7, examples=[["campground"]])
+    include_poor_weather: bool = Field(False, description="Also rank parks whose weather that month is Poor")
+    limit: int = Field(6, ge=1, le=63)
+
+
+# ---------- Trail recommendation request ----------
+
+class TrailRecommendRequest(BaseModel):
+    """What a hiker wants within one park."""
+
+    park_code: str = Field(min_length=2, max_length=10, examples=["mora"])
+    max_difficulty: Literal["Easy", "Moderate", "Hard"] = Field(description="Hardest level accepted")
+    time_bucket: Literal["up_to_2", "2_to_4", "over_4"] = Field(description="Time available to hike")
+    scenery: list[Literal["mountain_views", "waterfalls", "lakes", "forests", "wildflowers"]] = Field(
+        default_factory=list, max_length=5, examples=[["lakes", "mountain_views"]]
+    )
+    limit: int = Field(3, ge=1, le=50)

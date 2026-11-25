@@ -19,17 +19,21 @@ How a park is chosen
        preference never counts against a park.
     3. Reasons. Each result says in plain words why it matched.
 
-Scenery and wildlife come from the NPS park "topics". These describe what each park
-interprets, which is not always what visitors see: wildlife in particular is thin (no
-bears, moose or mountain goats are tagged anywhere). The labels say so on screen.
+Scenery and wildlife come from the NPS park "topics", which describe what each park
+interprets rather than what visitors see. A reviewed corrections file
+(app/data/label_corrections.json, see docs/audit/DATA_AUDIT.md) adds what the topics miss,
+including bears, moose, mountain goats and bighorn sheep, and removes what's misleading.
 Distances are straight-line ("as the crow flies"), not driving distances.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 
 import pandas as pd
 from sqlalchemy import func, select
@@ -52,8 +56,9 @@ SCENERY = {
     "lakes_rivers": ("Lakes & rivers", {"Lakes", "River and Riparian", "Water Trails"}),
     "waterfalls": ("Waterfalls", {"Waterfalls"}),
     "forests": ("Forests", {"Forests and Woodlands", "Coniferous Forests", "Deciduous Forests", "Rainforest"}),
-    "canyons": ("Canyons & rock formations", {"Canyons and Canyonlands", "Rock Landscapes and Features",
-                                              "Arches", "Plateaus and Mesas", "Buttes"}),
+    "canyons": ("Canyons", {"Canyons and Canyonlands"}),
+    "rock_formations": ("Rock formations & arches", {"Rock Landscapes and Features", "Arches",
+                                                     "Plateaus and Mesas", "Buttes"}),
     "dunes": ("Sand dunes", {"Dunes"}),
     "coasts": ("Coasts & islands", {"Oceans", "Coasts, Islands and Atolls", "Coral Reefs",
                                      "Estuaries and Mangroves"}),
@@ -69,12 +74,17 @@ WILDLIFE = {
     "elk": ("Elk", {"Elk"}),
     "bison": ("Bison", {"Bison"}),
     "wolves": ("Wolves", {"Wolves"}),
-    "wild_cats": ("Wild cats", {"Cats (wild)"}),
+    "wild_cats": ("Wild cats (rarely seen)", {"Cats (wild)"}),
     "whales": ("Whales", {"Whales"}),
-    "turtles": ("Sea turtles & tortoises", {"Tortoises and Turtles"}),
+    "turtles": ("Turtles & tortoises", {"Tortoises and Turtles"}),
     "alligators": ("Alligators & crocodiles", {"Alligators or Crocodiles"}),
     "wild_horses": ("Wild horses", {"Horses (wild)"}),
     "fish": ("Fish", {"Fish"}),
+    # NPS has no topics for these; parks get them only from the reviewed corrections file.
+    "bears": ("Bears", set()),
+    "moose": ("Moose", set()),
+    "mountain_goats": ("Mountain goats", set()),
+    "bighorn_sheep": ("Bighorn & Dall sheep", set()),
 }
 
 
@@ -253,6 +263,31 @@ def matched_keys(topics: list[str], choices: dict) -> list[str]:
     return [key for key, (_label, names) in choices.items() if present & names]
 
 
+# Reviewed additions and removals on top of the NPS topics; each entry names its NPS source.
+CORRECTIONS_FILE = Path(__file__).resolve().parents[1] / "data" / "label_corrections.json"
+
+
+@lru_cache(maxsize=1)
+def corrections() -> dict[tuple[str, str], dict[str, set[str]]]:
+    """{(park_code, "scenery" | "wildlife"): {"add": {...}, "remove": {...}}} from the corrections file."""
+    table: dict[tuple[str, str], dict[str, set[str]]] = {}
+    for entry in json.loads(CORRECTIONS_FILE.read_text(encoding="utf-8"))["corrections"]:
+        slot = table.setdefault((entry["park"], entry["kind"]), {"add": set(), "remove": set()})
+        slot[entry["action"]].add(entry["feature"])
+    return table
+
+
+def park_labels(park_code: str, topics: list[str]) -> tuple[list[str], list[str]]:
+    """Scenery and wildlife keys for a park: NPS topics, then the reviewed corrections."""
+    result = []
+    for kind, choices in (("scenery", SCENERY), ("wildlife", WILDLIFE)):
+        keys = set(matched_keys(topics, choices))
+        fix = corrections().get((park_code, kind), {"add": set(), "remove": set()})
+        keys = (keys | fix["add"]) - fix["remove"]
+        result.append([key for key in choices if key in keys])  # keep the choices' order
+    return result[0], result[1]
+
+
 def temperature_fit(temp_max_c: float, band: tuple[float, float]) -> float:
     low, high = band
     outside = max(0.0, low - temp_max_c, temp_max_c - high)
@@ -382,11 +417,10 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
         parts = {"weather": weather_score}
         if band:
             parts["temperature"] = temperature_fit(float(month["temp_max"]), band)
-        scenery_all = matched_keys(features.topics, SCENERY)
+        scenery_all, wildlife_all = park_labels(code, features.topics)
         scenery_hit = [k for k in prefs.scenery if k in scenery_all]
         if prefs.scenery:
             parts["scenery"] = 100.0 * len(scenery_hit) / len(prefs.scenery)
-        wildlife_all = matched_keys(features.topics, WILDLIFE)
         wildlife_hit = [k for k in prefs.wildlife if k in wildlife_all]
         if prefs.wildlife:
             parts["wildlife"] = 100.0 * len(wildlife_hit) / len(prefs.wildlife)
@@ -540,8 +574,8 @@ def park_overview(db: Session, park_code: str, activity: Activity | str = Activi
             "nps_url": features.nps_url or body["nps_url"],
             "photo": _photo(features),
             "vehicle_fee_usd": features.vehicle_fee_usd,
-            "scenery": _labels(matched_keys(features.topics, SCENERY), SCENERY),
-            "wildlife": _labels(matched_keys(features.topics, WILDLIFE), WILDLIFE),
+            "scenery": _labels(park_labels(code, features.topics)[0], SCENERY),
+            "wildlife": _labels(park_labels(code, features.topics)[1], WILDLIFE),
             "amenities": [label for key, (label, test) in AMENITIES.items()
                           if key not in ("campground", "no_vehicle_fee")
                           if key != "visitor_center" or features.visitor_center_count is not None

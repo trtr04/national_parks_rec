@@ -239,3 +239,34 @@ def test_photo_falls_back_to_visitor_centers_and_campgrounds():
     assert choose_photo({"images": [private]}, [vc], [camp])["url"] == "vc.jpg"
     assert choose_photo({"images": [private]}, [], [camp])["url"] == "camp.jpg"
     assert choose_photo({"images": [private]}, [], []) == {}
+
+
+# ---------- label corrections ----------
+
+def test_corrections_file_is_valid_and_sourced():
+    from app.services.park_recommender import CORRECTIONS_FILE
+    import json as _json
+
+    entries = _json.loads(CORRECTIONS_FILE.read_text())["corrections"]
+    assert entries
+    for e in entries:
+        choices = rec.SCENERY if e["kind"] == "scenery" else rec.WILDLIFE
+        assert e["kind"] in ("scenery", "wildlife") and e["action"] in ("add", "remove")
+        assert e["feature"] in choices, e
+        assert e["source"].startswith("https://www.nps.gov/"), e
+        assert e["reason"]
+
+
+def test_corrections_add_and_remove(monkeypatch):
+    table = {("tstp", "scenery"): {"add": {"waterfalls"}, "remove": {"mountains"}},
+             ("tstp", "wildlife"): {"add": {"bears"}, "remove": set()}}
+    monkeypatch.setattr(rec, "corrections", lambda: table)
+    scenery, wildlife = rec.park_labels("tstp", ["Mountains", "Lakes", "Elk"])
+    assert scenery == ["lakes_rivers", "waterfalls"]  # choice order, mountains removed
+    assert wildlife == ["elk", "bears"]
+    assert rec.park_labels("tstv", ["Canyons and Canyonlands", "Arches"])[0] == ["canyons", "rock_formations"]
+
+
+def test_new_animal_choices_are_offered(client):
+    keys = {w["key"] for w in client.get("/api/recommend/options").json()["wildlife"]}
+    assert {"bears", "moose", "mountain_goats", "bighorn_sheep"} <= keys

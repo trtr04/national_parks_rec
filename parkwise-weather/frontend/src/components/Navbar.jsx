@@ -2,25 +2,24 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 
 const LINKS = [
-  { to: "/find", label: "Find a park" },
-  { to: "/trails", label: "Trails" },
-  { to: "/", label: "Explorer", end: true },
-  { to: "/history", label: "History" },
-  { to: "/compare", label: "Compare parks" },
-  { to: "/best-time", label: "Best time to visit" },
+  // "Find a park" stays highlighted along the whole journey: results, park pages and hikes.
+  { to: "/", label: "Find a park", end: true, also: ["/find", "/parks/", "/trails"] },
+  { to: "/compare", label: "Compare" },
+  { to: "/best-time", label: "Best time" },
   { to: "/model-insights", label: "Model insights" },
+  { to: "/about", label: "About" },
 ];
 
 function Wordmark() {
   return (
-    <Link to="/" className="flex items-center gap-2.5 text-ink" aria-label="ParkWise Weather home">
+    <Link to="/" className="flex items-center gap-2.5 text-ink" aria-label="ParkWise home">
       <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
         <rect width="32" height="32" rx="8" fill="var(--color-spruce)" />
         <circle cx="22" cy="10" r="4" fill="#E8C77E" />
         <path d="M3 26 L12 13 L17 19 L21 15 L29 26 Z" fill="var(--color-paper)" />
       </svg>
       <span className="font-display text-xl font-bold leading-none">
-        ParkWise <span className="font-medium text-ink-muted">Weather</span>
+        ParkWise
       </span>
     </Link>
   );
@@ -33,6 +32,7 @@ export default function Navbar() {
   // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [location.pathname]);
 
+  const isOn = (link, isActive) => isActive || (link.also ?? []).some((path) => location.pathname.startsWith(path));
   const linkClass = ({ isActive }) =>
     `rounded-lg px-3 py-2 text-[15px] font-medium transition-colors ${
       isActive ? "bg-spruce text-paper" : "text-ink-muted hover:bg-line/60 hover:text-ink"
@@ -46,7 +46,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
             <li key={link.to}>
-              <NavLink to={link.to} end={link.end} className={linkClass}>
+              <NavLink to={link.to} end={link.end} className={({ isActive }) => linkClass({ isActive: isOn(link, isActive) })}>
                 {link.label}
               </NavLink>
             </li>
@@ -71,7 +71,7 @@ export default function Navbar() {
         <ul id="mobile-nav" className="mx-auto flex max-w-6xl flex-col gap-1 px-4 pb-4 lg:hidden">
           {LINKS.map((link) => (
             <li key={link.to}>
-              <NavLink to={link.to} end={link.end} className={(s) => `block ${linkClass(s)}`}>
+              <NavLink to={link.to} end={link.end} className={({ isActive }) => `block ${linkClass({ isActive: isOn(link, isActive) })}`}>
                 {link.label}
               </NavLink>
             </li>

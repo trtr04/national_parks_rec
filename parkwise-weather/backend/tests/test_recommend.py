@@ -200,3 +200,29 @@ def test_recommend_rejects_bad_input(client, payload):
     response = client.post("/api/recommend/parks", json=payload)
     assert response.status_code in (400, 422)
     assert response.json()["error"]["message"]
+
+
+# ---------- park page ----------
+
+def test_results_carry_best_months():
+    top = run(month=7)["results"][0]
+    assert len(top["best_months"]) == 3 and all(1 <= m <= 12 for m in top["best_months"])
+    assert top["trail_guide"] is False  # no trails loaded for the test parks here
+
+
+def test_park_overview(client):
+    body = client.get("/api/recommend/parks/TSTP", params={"activity": "camping", "origin": "San Francisco, CA"}).json()
+    assert body["park_code"] == "tstp" and body["activity"] == "camping"
+    assert [m["month"] for m in body["months"]] == list(range(1, 13))
+    assert all(0 <= m["score"] <= 100 and m["label"] for m in body["months"])
+    best = sorted(body["months"], key=lambda m: -m["score"])[0]["month"]
+    assert body["best_months"][0] == best
+    assert "Mountains & volcanoes" in body["scenery"] and "Elk" in body["wildlife"]
+    assert body["vehicle_fee_usd"] == 30.0 and body["photo"]["credit"] == "NPS Photo"
+    assert 150 < body["distance_miles"] < 250
+    assert body["conditions_url"].endswith("/tstp/planyourvisit/conditions.htm")
+    assert body["trail_count"] == 0
+
+
+def test_park_overview_unknown_park(client):
+    assert client.get("/api/recommend/parks/zzzz").status_code == 404

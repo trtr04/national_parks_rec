@@ -1,9 +1,0 @@
-# Cloudflare: the site is a single-page app, so every page address serves index.html
-# and React Router picks the page. Without these, refreshing /trails gives a 404.
-/find            /index.html 200
-/trails          /index.html 200
-/trails/*        /index.html 200
-/history         /index.html 200
-/compare         /index.html 200
-/best-time       /index.html 200
-/model-insights  /index.html 200

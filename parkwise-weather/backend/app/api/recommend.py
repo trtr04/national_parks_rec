@@ -1,10 +1,10 @@
 """Park recommendation endpoints."""
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Path, Query
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
-from app.models.schemas import ErrorResponse, ParkRecommendRequest
+from app.models.schemas import Activity, ErrorResponse, ParkRecommendRequest
 from app.services import park_recommender as rec
 from app.services.errors import InvalidRequestError
 
@@ -57,3 +57,19 @@ def recommend_parks(body: ParkRecommendRequest, db: Session = Depends(get_db)):
         limit=body.limit,
     )
     return rec.recommend_parks(db, prefs)
+
+
+@router.get(
+    "/parks/{park_code}",
+    responses={404: {"model": ErrorResponse}},
+    summary="Everything the park page shows for one park",
+)
+def park_overview(
+    park_code: str = Path(min_length=2, max_length=10, examples=["mora"]),
+    activity: Activity = Query(Activity.hiking),
+    origin: str | None = Query(None, description="A starting city from /recommend/options"),
+    db: Session = Depends(get_db),
+):
+    """Photo, fee, links, scenery, wildlife, amenities, access, campground seasons, typical
+    weather and suitability for every month, best months, and how many curated trails it has."""
+    return rec.park_overview(db, park_code, activity, origin)

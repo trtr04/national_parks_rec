@@ -1,20 +1,15 @@
 import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ACTIVITIES, activityLabel } from "../components/ActivityPicker.jsx";
-import PageHeader from "../components/PageHeader.jsx";
+import TripBar from "../components/TripBar.jsx";
 import { LABEL_STYLES } from "../components/ScoreBadge.jsx";
 import { ErrorMessage, Loading, Panel } from "../components/StateMessage.jsx";
 import { api } from "../services/api.js";
 import { useApi } from "../services/useApi.js";
-import { MONTH_LONG, formatPercent, formatTemp } from "../services/units.js";
-
-export const DISTANCES = [
-  { value: "", label: "Any distance" },
-  { value: "250", label: "Within 250 miles" },
-  { value: "500", label: "Within 500 miles" },
-  { value: "1000", label: "Within 1,000 miles" },
-  { value: "2000", label: "Within 2,000 miles" },
-];
+import { MONTH_LONG, MONTH_NAMES, formatTemp } from "../services/units.js";
+import {
+  DISTANCES, activeCount, buildRequest, distanceToReach, readPrefs, toggle, tripDate, writePrefs,
+} from "../services/trip.js";
 
 const PART_LABELS = {
   weather: "Weather",
@@ -24,79 +19,9 @@ const PART_LABELS = {
   distance: "Distance",
 };
 
-const ACTIVITY_KEYS = ACTIVITIES.map((a) => a.value);
-const nextMonth = () => (new Date().getMonth() + 1) % 12 + 1;
-
-/** Toggle `key` in a list. */
-export function toggle(list, key) {
-  return list.includes(key) ? list.filter((k) => k !== key) : [...list, key];
-}
-
-/**
- * Preferences live in the address bar, so a refresh keeps them and a link can be shared:
- *   /find?month=7&activity=camping&from=Seattle%2C+WA&within=500&temp=mild&scenery=lakes_rivers,forests
- * Anything missing or unrecognised falls back to the default.
- */
-export function readPrefs(params, defaultMonth = nextMonth()) {
-  const list = (key) => (params.get(key) || "").split(",").filter(Boolean);
-  const month = Number(params.get("month"));
-  const activity = params.get("activity");
-  return {
-    month: month >= 1 && month <= 12 ? month : defaultMonth,
-    activity: ACTIVITY_KEYS.includes(activity) ? activity : "hiking",
-    origin: params.get("from") || "",
-    maxMiles: DISTANCES.some((d) => d.value === params.get("within")) ? params.get("within") : "",
-    temperature: params.get("temp") || "",
-    scenery: list("scenery"),
-    wildlife: list("wildlife"),
-    amenities: list("need"),
-    includePoor: params.get("poor") === "1",
-  };
-}
-
-/** The inverse of readPrefs: only non-default choices go in the address bar. */
-export function writePrefs(prefs) {
-  const params = new URLSearchParams();
-  params.set("month", String(prefs.month));
-  if (prefs.activity !== "hiking") params.set("activity", prefs.activity);
-  if (prefs.origin) params.set("from", prefs.origin);
-  if (prefs.origin && prefs.maxMiles) params.set("within", prefs.maxMiles);
-  if (prefs.temperature) params.set("temp", prefs.temperature);
-  if (prefs.scenery.length) params.set("scenery", prefs.scenery.join(","));
-  if (prefs.wildlife.length) params.set("wildlife", prefs.wildlife.join(","));
-  if (prefs.amenities.length) params.set("need", prefs.amenities.join(","));
-  if (prefs.includePoor) params.set("poor", "1");
-  return params;
-}
-
-/** How many optional choices are active (shown on the phone "Filters" button). */
-export function activeCount(prefs) {
-  return (
-    (prefs.origin ? 1 : 0) + (prefs.maxMiles && prefs.origin ? 1 : 0) + (prefs.temperature ? 1 : 0) +
-    prefs.scenery.length + prefs.wildlife.length + prefs.amenities.length + (prefs.includePoor ? 1 : 0)
-  );
-}
-
-/** The request body for /api/recommend/parks; leaves out anything the user skipped. */
-export function buildRequest(prefs) {
-  const body = { month: prefs.month, activity: prefs.activity, limit: 9 };
-  if (prefs.origin) {
-    body.origin = prefs.origin;
-    if (prefs.maxMiles) body.max_miles = Number(prefs.maxMiles);
-  }
-  if (prefs.temperature) body.temperature = prefs.temperature;
-  ["scenery", "wildlife", "amenities"].forEach((key) => {
-    if (prefs[key].length) body[key] = prefs[key];
-  });
-  if (prefs.includePoor) body.include_poor_weather = true;
-  return body;
-}
-
-/** The smallest distance choice that reaches `miles`, or "" (any) if none does. */
-export function distanceToReach(miles) {
-  return DISTANCES.find((d) => d.value && Number(d.value) >= miles)?.value ?? "";
-}
-
+export {
+  DISTANCES, activeCount, buildRequest, distanceToReach, readPrefs, toggle, writePrefs,
+} from "../services/trip.js";
 function Chips({ legend, hint, options, selected, onChange, single = false }) {
   return (
     <fieldset>
@@ -161,7 +86,7 @@ function Group({ title, count, defaultOpen, children }) {
 function ScoreHelp({ weights }) {
   return (
     <p className="text-sm text-ink-muted">
-      <span className="font-medium text-ink">Match score</span> (0–100) blends{" "}
+      <span className="font-medium text-ink">Match</span> (0–100) blends{" "}
       {Object.entries(weights)
         .map(([key, w]) => `${PART_LABELS[key].toLowerCase()} ${Math.round(w * 100)}%`)
         .join(", ")}
@@ -193,8 +118,27 @@ function feeText(fee) {
   return `Entrance $${Number(fee).toFixed(0)} per vehicle`;
 }
 
-function ParkCard({ park, rank, weights, activity }) {
+/**
+ * The line to lead a card with: the scenery or wildlife the visitor picked, else the park's
+ * top scenery. The weather already has its own badge, so it isn't repeated here.
+ */
+export function mainReason(park) {
+  const picked =
+    park.reasons.find((r) => r.startsWith("Has the scenery")) ?? park.reasons.find((r) => r.startsWith("NPS lists"));
+  if (picked) return picked;
+  return park.scenery?.length ? park.scenery.slice(0, 3).join(" · ") : null;
+}
+
+const MAX_COMPARE = 5;
+
+function ParkCard({ park, rank, weights, activity, prefs, compared, onCompare, compareFull }) {
   const weatherStyle = LABEL_STYLES[park.weather.label] ?? LABEL_STYLES.Fair;
+  const facts = [
+    `${formatTemp(park.weather.temp_max_c)} / ${formatTemp(park.weather.temp_min_c)}`,
+    park.distance_miles !== null ? `${park.distance_miles.toLocaleString()} mi` : null,
+    park.best_months?.length ? `Best: ${park.best_months.map((m) => MONTH_NAMES[m - 1]).join(", ")}` : null,
+  ].filter(Boolean);
+  const [firstWarning, ...otherWarnings] = park.warnings;
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper-raised">
       <div className="relative h-40 bg-gradient-to-br from-spruce to-sky">
@@ -205,13 +149,15 @@ function ParkCard({ park, rank, weights, activity }) {
             <path d="M0 160 L80 70 L130 115 L190 45 L260 110 L320 80 L320 160 Z" fill="var(--color-spruce-deep)" opacity="0.6" />
           </svg>
         )}
-        <span
-          className="absolute left-3 top-3 rounded-full bg-paper/95 px-2.5 py-1 text-sm text-spruce-deep"
-          title="Match score: a weighted blend of the parts you chose, 0–100"
-        >
-          <span className="font-display font-bold">#{rank}</span> · Match score{" "}
+        <span className="absolute left-3 top-3 rounded-full bg-paper/95 px-2.5 py-1 text-sm text-spruce-deep">
+          <span className="font-display font-bold">#{rank}</span> · Match{" "}
           <span className="font-display font-bold tabular-nums">{Math.round(park.score)}</span>
         </span>
+        {park.trail_guide && (
+          <span className="absolute bottom-2 left-3 rounded-full bg-[#ffd84a] px-2.5 py-1 text-xs font-semibold text-spruce-deep">
+            Hikes &amp; trail map
+          </span>
+        )}
         {park.photo && (
           <span className="absolute bottom-1 right-2 text-[10px] text-paper/90 drop-shadow">{park.photo.credit}</span>
         )}
@@ -220,72 +166,92 @@ function ParkCard({ park, rank, weights, activity }) {
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div>
           <h3 className="text-xl font-bold leading-snug">{park.park_name}</h3>
-          <p className="text-sm text-ink-muted">
-            {park.state.replaceAll(",", ", ")}
-            {park.distance_miles !== null && ` · about ${park.distance_miles.toLocaleString()} mi away`}
-          </p>
+          <p className="text-sm text-ink-muted">{park.state.replaceAll(",", ", ")}</p>
         </div>
 
-        <p className="flex flex-wrap items-center gap-2 text-sm">
+        {mainReason(park) && <p className="text-[15px] leading-snug text-ink">{mainReason(park)}</p>}
+
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
           <span className={`rounded-full px-2.5 py-0.5 font-semibold ${weatherStyle.badge}`}>
             {park.weather.label} for {activityLabel(activity).toLowerCase()}
           </span>
-          <span className="tabular-nums text-ink-muted">
-            {formatTemp(park.weather.temp_max_c)} / {formatTemp(park.weather.temp_min_c)} · wet{" "}
-            {formatPercent(park.weather.wet_probability)} of days
-          </span>
+          <span className="tabular-nums text-ink-muted">{facts.join(" · ")}</span>
         </p>
 
-        {park.warnings.length > 0 && (
-          <ul className="space-y-1 rounded-xl border border-ochre/30 bg-ochre-soft px-3 py-2 text-sm text-ink" aria-label="Before you go">
-            {park.warnings.map((w) => (
-              <li key={w} className="flex gap-2">
-                <span aria-hidden="true" className="text-ochre">⚠</span>
-                <span>{w}</span>
-              </li>
-            ))}
-          </ul>
+        {firstWarning && (
+          <p className="flex gap-2 rounded-xl border border-ochre/30 bg-ochre-soft px-3 py-2 text-sm text-ink">
+            <span aria-hidden="true" className="text-ochre">⚠</span>
+            <span>{firstWarning}</span>
+          </p>
         )}
 
-        {park.scenery.length > 0 && (
-          <ul className="flex flex-wrap gap-1.5" aria-label="Scenery">
-            {park.scenery.map((s) => (
-              <li key={s} className="rounded-md bg-sky-soft px-2 py-0.5 text-xs text-sky">{s}</li>
-            ))}
-          </ul>
-        )}
-
-        <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-muted">
-          {park.reasons.slice(1).map((r) => <li key={r}>{r}</li>)}
-          <li>{feeText(park.vehicle_fee_usd)}.</li>
-        </ul>
-
-        <div className="mt-auto space-y-3">
-          <PartBars parts={park.parts} weights={weights} />
-          <div className="flex flex-wrap gap-2 text-sm">
-            <Link
-              to={`/best-time?park=${park.park_code}&activity=${activity}`}
-              className="rounded-lg bg-spruce px-3 py-1.5 font-medium text-paper hover:bg-spruce-deep"
-            >
-              Best months
-            </Link>
-            {park.nps_url && (
-              <a href={park.nps_url} target="_blank" rel="noreferrer" className="rounded-lg border border-line px-3 py-1.5 font-medium text-ink hover:border-lichen">
-                NPS site ↗
-              </a>
+        <details className="text-sm">
+          <summary className="cursor-pointer font-medium text-sky">Details</summary>
+          <div className="mt-2 space-y-3">
+            <ul className="list-disc space-y-1 pl-5 leading-relaxed text-ink-muted">
+              {park.reasons.map((r) => <li key={r}>{r}</li>)}
+              {otherWarnings.map((w) => <li key={w}>{w}</li>)}
+              <li>{feeText(park.vehicle_fee_usd)}.</li>
+            </ul>
+            {park.scenery.length > 0 && (
+              <ul className="flex flex-wrap gap-1.5" aria-label="Scenery">
+                {park.scenery.map((sc) => (
+                  <li key={sc} className="rounded-md bg-sky-soft px-2 py-0.5 text-xs text-sky">{sc}</li>
+                ))}
+              </ul>
             )}
-            {park.trail_guide && (
-              <Link
-                to={`/trails?park=${park.park_code}`}
-                className="rounded-lg bg-ochre-soft px-3 py-1.5 font-medium text-ochre hover:bg-ochre/20"
-              >
-                Trail guide →
-              </Link>
-            )}
+            <PartBars parts={park.parts} weights={weights} />
           </div>
+        </details>
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-1">
+          <Link
+            to={`/parks/${park.park_code}?${writePrefs(prefs)}`}
+            className="whitespace-nowrap rounded-lg bg-spruce px-4 py-2 text-sm font-medium text-paper hover:bg-spruce-deep"
+          >
+            View park
+          </Link>
+          <label className={`flex items-center gap-2 text-sm ${!compared && compareFull ? "opacity-50" : ""}`}>
+            <input
+              type="checkbox"
+              checked={compared}
+              disabled={!compared && compareFull}
+              onChange={() => onCompare(park.park_code)}
+              className="h-4 w-4 accent-[var(--color-spruce)]"
+            />
+            Compare
+          </label>
         </div>
       </div>
     </article>
+  );
+}
+
+function CompareTray({ codes, names, prefs, onClear }) {
+  const navigate = useNavigate();
+  if (!codes.length) return null;
+  const query = new URLSearchParams({ parks: codes.join(","), date: tripDate(prefs), activity: prefs.activity });
+  return (
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper-raised/95 shadow-[0_-8px_24px_rgba(0,0,0,.08)] backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
+        <p className="text-sm text-ink">
+          <span className="font-semibold">Compare:</span> {codes.map((c) => names[c] ?? c).join(", ")}
+        </p>
+        <div className="ml-auto flex items-center gap-3">
+          <button type="button" onClick={onClear} className="text-sm font-medium text-ink-muted hover:text-ink">
+            Clear
+          </button>
+          <button
+            type="button"
+            disabled={codes.length < 2}
+            onClick={() => navigate(`/compare?${query}`)}
+            className="rounded-lg bg-spruce px-4 py-2 text-sm font-medium text-paper hover:bg-spruce-deep disabled:opacity-50"
+          >
+            {codes.length < 2 ? "Pick one more park" : `Compare ${codes.length} parks`}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -334,6 +300,7 @@ export default function FindParkPage() {
   const options = useApi((signal) => api.recommendOptions({ signal }), []);
   const [searchParams, setSearchParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [compare, setCompare] = useState([]);
   const prefs = useMemo(() => readPrefs(searchParams), [searchParams]);
   const update = (changes) => setSearchParams(writePrefs({ ...prefs, ...changes }), { replace: true });
   const set = (key) => (value) => update({ [key]: value });
@@ -344,13 +311,17 @@ export default function FindParkPage() {
   const opts = options.data;
   const data = result.data;
   const active = activeCount(prefs);
+  const names = Object.fromEntries((data?.results ?? []).map((p) => [p.park_code, p.park_name]));
+  const hidden = data?.poor_weather_hidden ?? 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <PageHeader title="Find your national park">
-        Tell us when you're going and what you'd like to see. We rank all 63 national parks by typical weather for
-        that month, plus the scenery, wildlife, distance and amenities you pick.
-      </PageHeader>
+    <>
+    <TripBar prefs={prefs} />
+    <div className={`mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 ${compare.length ? "pb-28" : ""}`}>
+      <h1 className="text-3xl font-bold sm:text-4xl">Parks for your trip</h1>
+      <p className="mt-2 max-w-2xl text-ink-muted">
+        Ranked by typical {MONTH_LONG[prefs.month - 1]} weather for your activity, plus anything you pick in the filters.
+      </p>
 
       {options.error ? (
         <div className="mt-8"><ErrorMessage error={options.error} onRetry={options.reload} /></div>
@@ -458,9 +429,9 @@ export default function FindParkPage() {
                   <p className="text-ink-muted">
                     <span className="font-semibold text-ink">{data.matched}</span> of {data.considered} parks fit your choices
                     for {MONTH_LONG[data.month - 1]}. Showing the top {data.results.length}.
-                    {data.poor_weather_hidden > 0 && !prefs.includePoor && (
+                    {hidden > 0 && !prefs.includePoor && (
                       <>
-                        {" "}{data.poor_weather_hidden} with poor weather are hidden.{" "}
+                        {" "}{hidden} {hidden === 1 ? "park" : "parks"} with poor weather {hidden === 1 ? "is" : "are"} hidden.{" "}
                         <button type="button" onClick={() => update({ includePoor: true })} className="font-medium text-sky underline-offset-2 hover:underline">
                           Show them
                         </button>
@@ -471,7 +442,17 @@ export default function FindParkPage() {
                 </div>
                 <div className={`grid gap-5 sm:grid-cols-2 xl:grid-cols-3 ${result.loading ? "opacity-60" : ""}`}>
                   {data.results.map((park, i) => (
-                    <ParkCard key={park.park_code} park={park} rank={i + 1} weights={data.weights} activity={data.activity} />
+                    <ParkCard
+                      key={park.park_code}
+                      park={park}
+                      rank={i + 1}
+                      weights={data.weights}
+                      activity={data.activity}
+                      prefs={prefs}
+                      compared={compare.includes(park.park_code)}
+                      compareFull={compare.length >= MAX_COMPARE}
+                      onCompare={(code) => setCompare((c) => toggle(c, code))}
+                    />
                   ))}
                 </div>
               </>
@@ -492,5 +473,7 @@ export default function FindParkPage() {
         </div>
       )}
     </div>
+    <CompareTray codes={compare} names={names} prefs={prefs} onClear={() => setCompare([])} />
+    </>
   );
 }

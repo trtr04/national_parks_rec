@@ -32,14 +32,14 @@ import math
 from dataclasses import dataclass
 
 import pandas as pd
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.database.models import Park, ParkFeatures
+from app.database.models import Park, ParkFeatures, Trail
 from app.models.schemas import Activity
 from app.services import model_store
 from app.services.climate_models import add_features
-from app.services.errors import ParkWiseError
+from app.services.errors import NotFoundError, ParkWiseError
 from app.services.suitability import label_for, score_day
 
 # ---------- Choices offered to users ----------
@@ -165,8 +165,6 @@ DISTANCE_SCALE_MILES = 2000.0
 
 PHOTO_MAX_WIDTH = 640
 
-# Parks with a ParkMatch trail guide (Washington pilot).
-TRAIL_GUIDE_PARKS = {"mora"}
 
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
                "August", "September", "October", "November", "December"]
@@ -285,6 +283,16 @@ def _photo(features: ParkFeatures) -> dict | None:
     return {"url": url, "alt": features.image_alt, "credit": credit}
 
 
+def best_months(monthly: pd.DataFrame, activity: Activity, top: int = 3) -> dict[str, list[int]]:
+    """The `top` months with the highest suitability for `activity`, per park, best first."""
+    ranked = monthly.sort_values(["park_code", activity.value, "month"], ascending=[True, False, True])
+    return {code: [int(m) for m in group["month"].head(top)] for code, group in ranked.groupby("park_code")}
+
+
+def parks_with_trails(db: Session) -> set[str]:
+    return set(db.scalars(select(Trail.park_code).distinct()))
+
+
 # ---------- Recommender ----------
 
 def options() -> dict:
@@ -315,8 +323,10 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
             "Park features haven't been loaded yet. From backend/, run `python -m scripts.load_park_features`."
         )
 
-    climate = monthly_climate()
-    climate = climate[climate["month"] == prefs.month].set_index("park_code")
+    all_months = monthly_climate()
+    best = best_months(all_months, activity)
+    climate = all_months[all_months["month"] == prefs.month].set_index("park_code")
+    trail_parks = parks_with_trails(db)
     origin_xy = START_CITIES.get(prefs.origin) if prefs.origin else None
     band = TEMPERATURE_BANDS[prefs.temperature][1] if prefs.temperature else None
     need_label, need_test = ACTIVITY_REQUIREMENT[activity]
@@ -396,8 +406,8 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
             reasons.append(f"NPS lists {_join(_labels(wildlife_hit, WILDLIFE)).lower()} here.")
         if miles is not None:
             reasons.append(f"About {miles:,.0f} miles from {prefs.origin} in a straight line.")
-        if code in TRAIL_GUIDE_PARKS:
-            reasons.append("ParkMatch trail guide available for this park.")
+        if code in trail_parks:
+            reasons.append("Hike suggestions and a trail map are available.")
 
         warnings = []
         if weather_label in ("Poor", "Fair"):
@@ -442,7 +452,8 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
             "vehicle_fee_usd": features.vehicle_fee_usd,
             "nps_url": features.nps_url,
             "photo": _photo(features),
-            "trail_guide": code in TRAIL_GUIDE_PARKS,
+            "trail_guide": code in trail_parks,
+            "best_months": best.get(code, []),
         })
 
     results.sort(key=lambda r: (-r["score"], r["park_name"]))
@@ -459,3 +470,82 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
         "nearest_beyond_limit": nearest_beyond,
         "notes": options()["notes"],
     }
+
+
+# ---------- One park, for the park page ----------
+
+def park_overview(db: Session, park_code: str, activity: Activity | str = Activity.hiking,
+                  origin: str | None = None) -> dict:
+    """
+    Everything the park page shows apart from live forecasts and trails: photo, fee, links,
+    scenery, wildlife, amenities, access, campground seasons, and typical weather with the
+    suitability score for `activity` in every month.
+    """
+    activity = Activity(activity)
+    code = park_code.strip().lower()
+    row = db.execute(
+        select(Park, ParkFeatures).outerjoin(ParkFeatures, ParkFeatures.park_code == Park.park_code)
+        .where(Park.park_code == code)
+    ).first()
+    if row is None:
+        raise NotFoundError(f"No park with code '{park_code}'.")
+    park, features = row
+
+    all_months = monthly_climate()
+    mine = all_months[all_months["park_code"] == code].sort_values("month")
+    months = [
+        {
+            "month": int(m.month),
+            "temp_max_c": round(float(m.temp_max), 1),
+            "temp_min_c": round(float(m.temp_min), 1),
+            "wet_probability": round(float(m.wet), 3),
+            "snow_probability": round(float(m.snow), 3),
+            "score": round(float(getattr(m, activity.value)), 1),
+            "label": label_for(float(getattr(m, activity.value))),
+        }
+        for m in mine.itertuples()
+    ]
+    origin_xy = START_CITIES.get(origin) if origin else None
+    trail_count = db.scalar(select(func.count()).select_from(Trail).where(Trail.park_code == code))
+
+    body = {
+        "park_code": code,
+        "park_name": park.park_name,
+        "state": park.state,
+        "latitude": park.latitude,
+        "longitude": park.longitude,
+        "description": park.description,
+        "activity": activity.value,
+        "months": months,
+        "best_months": best_months(mine, activity).get(code, []) if len(mine) else [],
+        "distance_miles": round(distance_miles(origin_xy, (park.latitude, park.longitude))) if origin_xy else None,
+        "origin": origin if origin_xy else None,
+        "trail_count": trail_count or 0,
+        "nps_url": f"https://www.nps.gov/{code}/index.htm",
+        "conditions_url": f"https://www.nps.gov/{code}/planyourvisit/conditions.htm",
+        "plan_visit_url": f"https://www.nps.gov/{code}/planyourvisit/index.htm",
+        "access": "no_road" if code in NO_ROAD_ACCESS else "island" if code in ISLAND_ACCESS else "road",
+        "access_note": NO_ROAD_ACCESS.get(code) or ISLAND_ACCESS.get(code),
+        "photo": None,
+        "vehicle_fee_usd": None,
+        "scenery": [],
+        "wildlife": [],
+        "amenities": [],
+        "campground_count": 0,
+        "campground_open_months": None,
+    }
+    if features is not None:
+        body.update({
+            "nps_url": features.nps_url or body["nps_url"],
+            "photo": _photo(features),
+            "vehicle_fee_usd": features.vehicle_fee_usd,
+            "scenery": _labels(matched_keys(features.topics, SCENERY), SCENERY),
+            "wildlife": _labels(matched_keys(features.topics, WILDLIFE), WILDLIFE),
+            "amenities": [label for key, (label, test) in AMENITIES.items()
+                          if key not in ("campground", "no_vehicle_fee")
+                          if key != "visitor_center" or features.visitor_center_count is not None
+                          if test(features, 1)],
+            "campground_count": features.campground_count,
+            "campground_open_months": features.campground_open_months,
+        })
+    return body

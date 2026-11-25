@@ -40,6 +40,7 @@ from app.models.schemas import Activity
 from app.services import model_store
 from app.services.climate_models import add_features
 from app.services.errors import NotFoundError, ParkWiseError
+from app.services.photos import is_nps_credit
 from app.services.suitability import label_for, score_day
 
 # ---------- Choices offered to users ----------
@@ -274,7 +275,7 @@ def _join(words: list[str]) -> str:
 def _photo(features: ParkFeatures) -> dict | None:
     """Only NPS-credited photos are shown; others need a rights check first."""
     credit = (features.image_credit or "").strip()
-    if not features.image_url or not credit.upper().startswith("NPS"):
+    if not features.image_url or not is_nps_credit(credit):
         return None
     url = features.image_url
     # nps.gov resizes on request; full-size originals can be several megabytes.

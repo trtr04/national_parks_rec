@@ -226,3 +226,16 @@ def test_park_overview(client):
 
 def test_park_overview_unknown_park(client):
     assert client.get("/api/recommend/parks/zzzz").status_code == 404
+
+
+def test_photo_falls_back_to_visitor_centers_and_campgrounds():
+    from scripts.load_park_features import choose_photo
+
+    private = {"url": "p.jpg", "credit": "Jane Doe Photography"}
+    park = {"images": [private, {"url": "n.jpg", "credit": "NPS / Ranger"}]}
+    assert choose_photo(park, [], [])["url"] == "n.jpg"  # skips the private first photo
+    vc = {"images": [{"url": "vc.jpg", "credit": "National Park Service"}]}
+    camp = {"images": [{"url": "camp.jpg", "credit": "NPS"}]}
+    assert choose_photo({"images": [private]}, [vc], [camp])["url"] == "vc.jpg"
+    assert choose_photo({"images": [private]}, [], [camp])["url"] == "camp.jpg"
+    assert choose_photo({"images": [private]}, [], []) == {}

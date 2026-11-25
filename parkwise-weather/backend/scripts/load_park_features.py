@@ -11,7 +11,7 @@ the responses makes re-runs cheap. If visitor centers can't be fetched, their co
 stored as unknown (NULL) and the recommender doesn't filter on it.
 
 Sources (NPS Data API, https://www.nps.gov/subjects/developer/api-documentation.htm)
-    /parks           topics, activities, entrance fees, park URL, first photo
+    /parks           topics, activities, entrance fees, park URL, photos
     /campgrounds     how many campgrounds each park lists, how many have showers, and in
                  which months each is open (from its listed seasonal closures)
     /visitorcenters  how many visitor centers each park lists
@@ -37,6 +37,7 @@ from app.config import get_settings
 from app.database.connection import SessionLocal, init_db
 from app.database.models import Park, ParkFeatures
 from app.database.upsert import upsert_rows
+from app.services.photos import is_nps_credit
 from scripts.http_client import RateLimitedError
 from scripts.load_parks import fetch_all
 
@@ -98,6 +99,19 @@ def open_months(campground: dict) -> list[bool]:
     return result
 
 
+def choose_photo(park: dict, visitor_centers: list[dict], campgrounds: list[dict]) -> dict:
+    """
+    The first NPS-credited photo for a card: the park's own photos first, then its visitor
+    centers', then its campgrounds'. An empty dict means none was found.
+    """
+    sources = [park, *visitor_centers, *campgrounds]
+    for record in sources:
+        for image in record.get("images") or []:
+            if image.get("url") and is_nps_credit(image.get("credit")):
+                return image
+    return {}
+
+
 def _vehicle_fee(nps_park: dict) -> float | None:
     for fee in nps_park.get("entranceFees") or []:
         if (fee.get("title") or "").strip() == VEHICLE_FEE_TITLE:
@@ -128,16 +142,21 @@ def build_feature_rows(
             shower_count[code] = shower_count.get(code, 0) + 1
 
     vc_count: dict[str, int] = {}
+    vcs_by_park: dict[str, list[dict]] = {}
     for vc in visitor_centers or []:
         code = (vc.get("parkCode") or "").lower()
         vc_count[code] = vc_count.get(code, 0) + 1
+        vcs_by_park.setdefault(code, []).append(vc)
+    camps_by_park: dict[str, list[dict]] = {}
+    for camp in campgrounds:
+        camps_by_park.setdefault((camp.get("parkCode") or "").lower(), []).append(camp)
 
     rows = []
     for park in nps_parks:
         code = park["parkCode"].lower()
         if code not in park_codes:
             continue
-        image = (park.get("images") or [{}])[0]
+        image = choose_photo(park, vcs_by_park.get(code, []), camps_by_park.get(code, []))
         rows.append({
             "park_code": code,
             "topics": sorted({t["name"] for t in park.get("topics") or []}),
@@ -201,6 +220,9 @@ def main(argv: list[str] | None = None) -> int:
         upsert_rows(db, ParkFeatures, rows, ["park_code"])
         db.commit()
 
+    no_photo = [r["park_code"] for r in rows if not r["image_url"]]
+    if no_photo:
+        print(f"No NPS-credited photo found for: {', '.join(no_photo)}")
     missing = sorted(park_codes - {r["park_code"] for r in rows})
     print(f"Loaded features for {len(rows)} of {len(park_codes)} parks.")
     if missing:

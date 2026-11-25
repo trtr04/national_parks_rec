@@ -1,4 +1,11 @@
+import { Link } from "react-router-dom";
 import BackendStatus from "./BackendStatus.jsx";
+
+const FOOTER_LINKS = [
+  { to: "/about", label: "About ParkWise" },
+  { to: "/weather", label: "Weather by date" },
+  { to: "/history", label: "Weather history" },
+];
 
 export default function Footer() {
   return (
@@ -12,7 +19,16 @@ export default function Footer() {
             trail conditions before you go.
           </p>
         </div>
-        <p className="text-sm text-ink-muted">ParkWise, an AI Collective project</p>
+        <div className="space-y-2 text-sm md:text-right">
+          <nav aria-label="More" className="flex flex-wrap gap-x-4 gap-y-1 md:justify-end">
+            {FOOTER_LINKS.map((link) => (
+              <Link key={link.to} to={link.to} className="font-medium text-sky underline-offset-2 hover:underline">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <p className="text-ink-muted">ParkWise, an AI Collective project</p>
+        </div>
       </div>
     </footer>
   );

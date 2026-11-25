@@ -1,4 +1,5 @@
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { useRef } from "react";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { activityLabel } from "../components/ActivityPicker.jsx";
 import PredictionCard from "../components/PredictionCard.jsx";
 import ScoreBadge, { LABEL_STYLES } from "../components/ScoreBadge.jsx";
@@ -289,29 +290,59 @@ function PlanAhead({ park, prefs }) {
   );
 }
 
-function Section({ id, title, children, aside }) {
+export const PARK_TABS = [
+  { id: "weather", label: "Weather" },
+  { id: "hikes", label: "Hikes" },
+  { id: "plan", label: "Plan ahead" },
+];
+
+/** "#hikes" -> "hikes"; anything unknown -> the first tab. */
+export function tabFromHash(hash) {
+  const id = (hash || "").replace(/^#/, "");
+  return PARK_TABS.some((t) => t.id === id) ? id : PARK_TABS[0].id;
+}
+
+function TabPanel({ title, aside, children }) {
   return (
-    <section id={id} className="scroll-mt-20 border-t border-line py-10 first:border-0">
+    <div className="py-8">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
         <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
         {aside}
       </div>
       {children}
-    </section>
+    </div>
   );
 }
 
 export default function ParkPage() {
   const { parkCode } = useParams();
   const [params, setParams] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const tabBar = useRef(null);
+  const tab = tabFromHash(location.hash);
   const prefs = readPrefs(params);
   const hike = readHikePrefs(params);
   const setHike = (change) =>
-    setParams(new URLSearchParams(tripQuery(prefs, { ...hike, ...change })), { replace: true, preventScrollReset: true });
+    setParams(new URLSearchParams(tripQuery(prefs, { ...hike, ...change })), {
+      replace: true,
+      preventScrollReset: true,
+      state: { tabClick: true },
+    });
   const park = useApi(
     (signal) => api.parkOverview(parkCode, { activity: prefs.activity, origin: prefs.origin || undefined }, { signal }),
     [parkCode, prefs.activity, prefs.origin],
   );
+
+  // Switch tabs in place. If the tab bar is already pinned, bring the new tab's top into view.
+  function openTab(id) {
+    navigate({ search: location.search, hash: id }, { replace: true, state: { tabClick: true } });
+    const bar = tabBar.current;
+    if (!bar) return;
+    const navHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 65;
+    const pinned = bar.getBoundingClientRect().top <= navHeight + 1;
+    if (pinned) window.scrollTo({ top: bar.parentElement.offsetTop + bar.offsetTop - navHeight, behavior: "smooth" });
+  }
 
   if (park.loading) return <><TripBar prefs={prefs} /><div className="mx-auto max-w-6xl px-4 py-12 sm:px-6"><Loading label="Loading the park…" /></div></>;
   if (park.error) {
@@ -323,56 +354,95 @@ export default function ParkPage() {
     );
   }
   const p = park.data;
+  const badge = { hikes: p.trail_count > 0 ? String(p.trail_count) : null };
 
   return (
     <>
       <TripBar prefs={prefs} />
       <Header park={p} prefs={prefs} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <nav className="sticky top-[65px] z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-paper/95 px-4 py-2 text-sm backdrop-blur sm:-mx-6 sm:px-6" aria-label="On this page">
-          {[["weather", "Weather"], ["hikes", "Hikes"], ["plan", "Plan ahead"]].map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="rounded-lg px-3 py-1.5 font-medium text-ink-muted hover:bg-line/60 hover:text-ink">{label}</a>
-          ))}
-        </nav>
-
-        <Section
-          id="weather"
-          title="Weather for your trip"
-          aside={<Link to={`/best-time?park=${p.park_code}&activity=${p.activity}`} className="text-sm font-medium text-sky underline-offset-2 hover:underline">See the full year →</Link>}
+        <div
+          ref={tabBar}
+          id={tab}
+          role="tablist"
+          aria-label="Park sections"
+          className="sticky z-30 -mx-4 flex gap-1 overflow-x-auto border-b border-line bg-paper/95 px-4 pt-2 backdrop-blur sm:-mx-6 sm:px-6"
+          style={{ top: "var(--nav-h, 65px)", scrollMarginTop: "var(--nav-h, 65px)" }}
         >
-          <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
-            <div className="rounded-2xl border border-line bg-paper-raised p-5">
-              {hasForecast(prefs) ? <Forecast park={p} prefs={prefs} /> : <TypicalWeather park={p} prefs={prefs} />}
-            </div>
-            <div className="rounded-2xl border border-line bg-paper-raised p-5">
-              <p className="font-semibold">Month by month for {activityLabel(p.activity).toLowerCase()}</p>
-              <p className="mb-4 text-sm text-ink-muted">Taller is better. Your month is outlined.</p>
-              <MonthBars months={p.months} selected={prefs.month} />
-            </div>
-          </div>
-        </Section>
+          {PARK_TABS.map((t) => {
+            const on = t.id === tab;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-controls="park-tab-panel"
+                onClick={() => openTab(t.id)}
+                className={`-mb-px flex items-center gap-1.5 whitespace-nowrap border-b-[3px] px-4 py-2.5 text-[15px] font-semibold transition-colors ${
+                  on ? "border-spruce text-spruce-deep" : "border-transparent text-ink-muted hover:text-ink"
+                }`}
+              >
+                {t.label}
+                {badge[t.id] && (
+                  <span className="rounded-full bg-lichen/60 px-1.5 text-xs font-semibold text-spruce-deep">{badge[t.id]}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
 
-        <Section id="hikes" title="Top hikes for you">
-          {p.trail_count > 0 ? (
-            <Hikes park={p} prefs={prefs} hike={hike} setHike={setHike} />
-          ) : (
-            <Panel
-              title="Hike suggestions for this park are coming"
-              action={
-                <a href={p.plan_visit_url} target="_blank" rel="noreferrer" className="inline-block rounded-lg bg-spruce px-3 py-2 text-sm font-medium text-paper hover:bg-spruce-deep">
-                  Find hikes on NPS.gov ↗
-                </a>
-              }
+        <div id="park-tab-panel" role="tabpanel">
+          {tab === "weather" && (
+            <TabPanel
+              title="Weather for your trip"
+              aside={<Link to={`/best-time?park=${p.park_code}&activity=${p.activity}`} className="text-sm font-medium text-sky underline-offset-2 hover:underline">See the full year →</Link>}
             >
-              We have detailed hikes for Mount Rainier so far. For {p.park_name}, the National Park Service lists trails and
-              current conditions on its website.
-            </Panel>
+              <div className="grid gap-6 lg:grid-cols-[3fr_2fr]">
+                <div className="rounded-2xl border border-line bg-paper-raised p-5">
+                  {hasForecast(prefs) ? <Forecast park={p} prefs={prefs} /> : <TypicalWeather park={p} prefs={prefs} />}
+                </div>
+                <div className="rounded-2xl border border-line bg-paper-raised p-5">
+                  <p className="font-semibold">Month by month for {activityLabel(p.activity).toLowerCase()}</p>
+                  <p className="mb-4 text-sm text-ink-muted">Taller is better. Your month is outlined.</p>
+                  <MonthBars months={p.months} selected={prefs.month} />
+                </div>
+              </div>
+              <p className="mt-6 text-sm text-ink-muted">
+                Next:{" "}
+                <button type="button" onClick={() => openTab("hikes")} className="font-medium text-sky underline-offset-2 hover:underline">
+                  {p.trail_count > 0 ? "see hikes that fit your trip →" : "find hikes →"}
+                </button>
+              </p>
+            </TabPanel>
           )}
-        </Section>
 
-        <Section id="plan" title="Plan ahead">
-          <PlanAhead park={p} prefs={prefs} />
-        </Section>
+          {tab === "hikes" && (
+            <TabPanel title="Top hikes for you">
+              {p.trail_count > 0 ? (
+                <Hikes park={p} prefs={prefs} hike={hike} setHike={setHike} />
+              ) : (
+                <Panel
+                  title="Hike suggestions for this park are coming"
+                  action={
+                    <a href={p.plan_visit_url} target="_blank" rel="noreferrer" className="inline-block rounded-lg bg-spruce px-3 py-2 text-sm font-medium text-paper hover:bg-spruce-deep">
+                      Find hikes on NPS.gov ↗
+                    </a>
+                  }
+                >
+                  We have detailed hikes for Mount Rainier so far. For {p.park_name}, the National Park Service lists trails and
+                  current conditions on its website.
+                </Panel>
+              )}
+            </TabPanel>
+          )}
+
+          {tab === "plan" && (
+            <TabPanel title="Plan ahead">
+              <PlanAhead park={p} prefs={prefs} />
+            </TabPanel>
+          )}
+        </div>
       </div>
     </>
   );

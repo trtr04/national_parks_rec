@@ -69,3 +69,13 @@ describe("helpers", () => {
     expect(readCompareParams(new URLSearchParams("date=2020-01-01"), "2027-01-01").date).toBe("");
   });
 });
+
+describe("park page tabs", async () => {
+  const { tabFromHash } = await import("../pages/ParkPage.jsx");
+  it("opens the tab named in the address, else Weather", () => {
+    expect(tabFromHash("#hikes")).toBe("hikes");
+    expect(tabFromHash("#plan")).toBe("plan");
+    expect(tabFromHash("")).toBe("weather");
+    expect(tabFromHash("#nonsense")).toBe("weather");
+  });
+});

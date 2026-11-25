@@ -13,10 +13,11 @@ import ParkPage from "./pages/ParkPage.jsx";
 import TrailPage from "./pages/TrailPage.jsx";
 import WeatherExplorer from "./pages/WeatherExplorer.jsx";
 
-/** New page: start at the top. Same page with a #section: scroll to it once it exists. */
+/** New page: start at the top. A link with #section (e.g. a park tab): scroll to it once it exists. */
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, state } = useLocation();
   useEffect(() => {
+    if (state?.tabClick) return undefined; // switching tabs on the same page: the page handles scrolling
     if (!hash) {
       window.scrollTo(0, 0);
       return undefined;

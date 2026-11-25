@@ -94,7 +94,7 @@ export default function TrailMap({ routes, trails, selectedId = null, onSelect, 
   }, [routes, trails, selectedId]);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line">
+    <div className="relative isolate overflow-hidden rounded-2xl border border-line">
       <div ref={box} style={{ height }} className="z-0" role="region" aria-label="Trail map" />
       <div className="pointer-events-none absolute bottom-3 left-3 z-[500] rounded-lg bg-paper-raised/95 px-3 py-2 text-xs text-ink shadow">
         <p className="mb-1 font-semibold">Trail difficulty</p>

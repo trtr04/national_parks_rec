@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   CartesianGrid,
   Legend,
@@ -48,11 +49,11 @@ function SelectedParks({ codes, parks, onRemove }) {
   );
 }
 
-function CompareForm({ parks, parksLoading, onSubmit, submitting }) {
+function CompareForm({ parks, parksLoading, onSubmit, submitting, initial }) {
   const today = isoDate(new Date());
-  const [codes, setCodes] = useState([]);
-  const [date, setDate] = useState("");
-  const [activity, setActivity] = useState("hiking");
+  const [codes, setCodes] = useState(initial.codes);
+  const [date, setDate] = useState(initial.date);
+  const [activity, setActivity] = useState(initial.activity);
   const [touched, setTouched] = useState(false);
 
   const problems = [];
@@ -134,7 +135,15 @@ function RankedResults({ data }) {
                   <span className="font-display text-3xl font-bold leading-none text-ink-muted">{r.rank}</span>
                   <div>
                     <h3 className="text-xl font-bold">{r.park.park_name}</h3>
-                    <p className="text-sm text-ink-muted">{r.park.state}</p>
+                    <p className="text-sm text-ink-muted">
+                      {r.park.state} ·{" "}
+                      <Link
+                        to={`/parks/${r.park.park_code}?${new URLSearchParams({ month: String(Number(data.travel_date.slice(5, 7))), date: data.travel_date, activity: data.activity })}`}
+                        className="font-medium text-sky underline-offset-2 hover:underline"
+                      >
+                        View park →
+                      </Link>
+                    </p>
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-1.5">
@@ -262,10 +271,36 @@ function SeasonChart({ parkCodes, parks }) {
   );
 }
 
+/**
+ * Start values from the address bar, e.g. from the park finder's Compare button:
+ *   /compare?parks=mora,olym&date=2027-07-15&activity=hiking
+ */
+export function readCompareParams(params, today = isoDate(new Date())) {
+  const codes = [...new Set((params.get("parks") || "").split(",").map((c) => c.trim().toLowerCase()).filter(Boolean))];
+  const date = params.get("date") || "";
+  const activity = params.get("activity");
+  return {
+    codes: codes.slice(0, MAX_PARKS),
+    date: /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= today ? date : "",
+    activity: ["hiking", "camping", "sightseeing", "wildlife"].includes(activity) ? activity : "hiking",
+  };
+}
+
 export default function ComparePage() {
   const parks = useApi((signal) => api.listParks(null, { signal }), []);
   const [result, setResult] = useState({ status: "idle" });
   const parkList = parks.data?.parks ?? [];
+  const [params] = useSearchParams();
+  const [initial] = useState(() => readCompareParams(params));
+  const started = useRef(false);
+
+  // Arriving with two or more parks and a date: compare straight away.
+  useEffect(() => {
+    if (started.current || initial.codes.length < MIN_PARKS || !initial.date) return;
+    started.current = true;
+    runCompare({ parkCodes: initial.codes, date: initial.date, activity: initial.activity });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function runCompare(request) {
     setResult({ status: "loading", request });
@@ -292,6 +327,7 @@ export default function ComparePage() {
             parksLoading={parks.loading}
             onSubmit={runCompare}
             submitting={result.status === "loading"}
+            initial={initial}
           />
         )}
       </div>

@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 /**
  * Shared loading / error / empty / notice panels so every page handles
  * these states the same way.
@@ -20,11 +22,26 @@ export function Panel({ tone = "neutral", title, children, action, role }) {
   );
 }
 
+// The free API host sleeps when idle; the first request after that can take up to a minute.
+export const SLOW_AFTER_MS = 4000;
+
 export function Loading({ label = "Loading…" }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, []);
   return (
-    <div className="flex items-center gap-3 py-6 text-ink-muted" role="status">
-      <span className="h-5 w-5 animate-spin rounded-full border-2 border-line border-t-spruce" aria-hidden="true" />
-      <span>{label}</span>
+    <div className="py-6 text-ink-muted" role="status">
+      <div className="flex items-center gap-3">
+        <span className="h-5 w-5 animate-spin rounded-full border-2 border-line border-t-spruce" aria-hidden="true" />
+        <span>{label}</span>
+      </div>
+      {slow && (
+        <p className="mt-2 pl-8 text-sm">
+          Waking up the server — the first visit can take up to a minute. Thanks for waiting.
+        </p>
+      )}
     </div>
   );
 }

@@ -78,12 +78,12 @@ function Choice({ legend, options, isOn, onPick }) {
   );
 }
 
-function MatchCard({ rec, rank }) {
+export function MatchCard({ rec, rank, query = "" }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper-raised">
       <PhotoTile photo={rec.cover_photo} className="h-48">
         <span className="absolute left-3 top-3 rounded-full bg-[#ffd84a] px-2.5 py-0.5 text-sm font-bold text-spruce-deep">
-          {Math.round(rec.score)}% match
+          Match {Math.round(rec.score)}
         </span>
         <span className="absolute right-3 top-3 rounded-full bg-spruce-deep px-2.5 py-0.5 text-sm font-semibold text-paper">
           #{rank}
@@ -99,10 +99,10 @@ function MatchCard({ rec, rank }) {
           {rec.reasons.map((r) => <li key={r}>{r}</li>)}
         </ul>
         <Link
-          to={`/trails/${rec.trail_id}`}
+          to={`/trails/${rec.trail_id}${query ? `?${query}` : ""}`}
           className="mt-auto rounded-lg bg-spruce px-3 py-2 text-center text-sm font-medium text-paper hover:bg-spruce-deep"
         >
-          Open trail page
+          Open hike
         </Link>
       </div>
     </article>

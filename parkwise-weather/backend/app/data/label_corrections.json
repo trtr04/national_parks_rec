@@ -1,0 +1,717 @@
+{
+  "about": "Reviewed corrections applied on top of NPS park topics. Each entry names its NPS source. See docs/audit/DATA_AUDIT.md.",
+  "reviewed": "2026-11-25",
+  "corrections": [
+    {
+      "park": "bibe",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/bibe/learn/nature/mammals.htm",
+      "quote": "s include whitetail and mule deer, coyote , mountain lion , and black bear. The snuffling you hear around your campsite at night may b"
+    },
+    {
+      "park": "blca",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/blca/learn/nature/mammals.htm",
+      "quote": "species have been documented at the park. Rodents, rabbits, deer, and bears are frequently spotted along the roadside and hiking trails"
+    },
+    {
+      "park": "blca",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/blca/learn/nature/mammals.htm",
+      "quote": "nd bears are frequently spotted along the roadside and hiking trails. Bighorn sheep, elk, otters, and wild cats are more rare. For a comp"
+    },
+    {
+      "park": "brca",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/brca/learn/nature/mammals.htm",
+      "quote": "hipmunk Neotamias umbrinus Mountain Lion Puma concolor American Black bear Ursus americanus Rocky Mountain Elk Cervus elaphus nelsoni"
+    },
+    {
+      "park": "cany",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/cany/learn/nature/mammals.htm",
+      "quote": "ever, unlike mule deer, mountain lion sightings are very rare. Desert bighorn sheep live year-round in Canyonlands. These animals roam th"
+    },
+    {
+      "park": "care",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/care/learn/nature/mammals.htm",
+      "quote": "The following highlights a few of the mammals of Capitol Reef: Desert bighorn sheep NPS / Nielson Desert Bighorn Sheep The desert bighorn"
+    },
+    {
+      "park": "crla",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/crla/learn/nature/mammals.htm",
+      "quote": "largest mammals living in the park are elk, black-tailed deer, black bear, mountain lion, and mule deer. Wolves occasionally cross ov"
+    },
+    {
+      "park": "dena",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/dena/learn/nature/mammals.htm",
+      "quote": "the hillsides, formidable wolves on the prowl, and lumbering grizzly bears devouring blueberries. Creatures Great and Small Other mamm"
+    },
+    {
+      "park": "dena",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/dena/learn/nature/mammals.htm",
+      "quote": "n the willow, throngs of caribou loping across the tundra, the iconic Dall sheep nestled high on the hillsides, formidable wolves on the pro"
+    },
+    {
+      "park": "dena",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/dena/learn/nature/mammals.htm",
+      "quote": "size from tiny shrews that can weigh as little as a penny to enormous moose that can weigh over 1,200+ pounds. The Big Five For many vi"
+    },
+    {
+      "park": "deva",
+      "kind": "scenery",
+      "feature": "canyons",
+      "action": "add",
+      "reason": "Mentioned often on NPS pages but missing from NPS topics",
+      "source": "https://www.nps.gov/deva/planyourvisit/hiking.htm",
+      "quote": "Most hiking routes in the park are cross-country, up canyons, or along ridges."
+    },
+    {
+      "park": "deva",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/deva/learn/nature/mammals.htm",
+      "quote": "Death Valley National Park Contact Us Mammals Featured Species Desert Bighorn Living on the edge is a great survival strategy for avoidin"
+    },
+    {
+      "park": "ever",
+      "kind": "scenery",
+      "feature": "forests",
+      "action": "add",
+      "reason": "Mentioned often on NPS pages but missing from NPS topics",
+      "source": "https://www.nps.gov/ever/learn/nature/mangroves.htm",
+      "quote": "Mangrove forests are present in the coastal channels and winding rivers"
+    },
+    {
+      "park": "glac",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/glac/learn/nature/mammals.htm",
+      "quote": "out Glacier's bat populations and the threats that face them. A Black Bear eating Service Berries NPS Bears Bears have always attracte"
+    },
+    {
+      "park": "glac",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/glac/learn/nature/mammals.htm",
+      "quote": "or its prized pelt. Read about how beavers impact their environment . Bighorn sheep NPS/Tim Rains Bighorn Sheep Ovis canadensis Rocky Mou"
+    },
+    {
+      "park": "glac",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/glac/learn/nature/mammals.htm",
+      "quote": "gov Cancel Glacier National Park Contact Us Mammals People watching a moose in Fishercap Lake NPS Overview Glacier National Park is hom"
+    },
+    {
+      "park": "glac",
+      "kind": "wildlife",
+      "feature": "mountain_goats",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/glac/learn/nature/mammals.htm",
+      "quote": "nting, one lynx scaring prey out of hiding while the others attack. A Mountain Goat (Oreamnos americanus) NPS Mountain Goats Oreamnos americanu"
+    },
+    {
+      "park": "glba",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/glba/learn/nature/mammals.htm",
+      "quote": "hey chatter unrelentingly when a threat—like you—is near. Glacier Bay Bears Ursus arctos & Ursus americanus Glacier Bay National Park i"
+    },
+    {
+      "park": "glba",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/glba/learn/nature/mammals.htm",
+      "quote": "t with your binoculars, watching for movement or obvious silhouettes. Moose Alces alces The largest member of the deer family is a rece"
+    },
+    {
+      "park": "glba",
+      "kind": "wildlife",
+      "feature": "mountain_goats",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/glba/learn/nature/mammals.htm",
+      "quote": "s. Listen for them in the evenings \"talking\" to no one in particular. Mountain Goats Oreamnos americanus Mountain goats have thick white coats o"
+    },
+    {
+      "park": "grba",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/grba/learn/nature/animals.htm",
+      "quote": "sh steppe to alpine areas, from caves to creeks, many species thrive. Bighorn Sheep on talus slope. NPS Photo Mammal Species (other than"
+    },
+    {
+      "park": "grca",
+      "kind": "scenery",
+      "feature": "canyons",
+      "action": "add",
+      "reason": "A canyon or gorge is the park's main feature; NPS tags it only as rock landscapes",
+      "source": "https://www.nps.gov/grca/index.htm (park description)",
+      "quote": "Located on the ancestral homelands of 11 present day Tribal Communities, Grand Canyon is one of the most spectacular examples of erosion anywhere"
+    },
+    {
+      "park": "grca",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/grca/learn/nature/mammals.htm",
+      "quote": "ning and night skies to view the only mammals capable of true flight. Bighorn Sheep thrive in the desert scrub of the Grand Canyon. NPS B"
+    },
+    {
+      "park": "grsa",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/grsa/learn/nature/mammals.htm",
+      "quote": "are much larger, and have dark, thick fur around their necks. A black bear grazes within the Great Sand Dunes National Preserve. NPS P"
+    },
+    {
+      "park": "grsa",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/grsa/learn/nature/mammals.htm",
+      "quote": "tundra and subalpine forests in Great Sand Dunes National Preserve . Bighorn sheep can be spotted in the Sangre de Cristo Mountains. The"
+    },
+    {
+      "park": "grsm",
+      "kind": "scenery",
+      "feature": "forests",
+      "action": "add",
+      "reason": "NPS lists no topics for this park",
+      "source": "https://www.nps.gov/grsm/index.htm (park description)",
+      "quote": "Ridge upon ridge of forest straddles the border between North Carolina and Tennessee"
+    },
+    {
+      "park": "grsm",
+      "kind": "scenery",
+      "feature": "lakes_rivers",
+      "action": "add",
+      "reason": "NPS lists no topics for this park",
+      "source": "https://www.nps.gov/grsm/learn/nature/naturalfeaturesandecosystems.htm",
+      "quote": "over 85\" of rain falls on average each year, feeding over ... miles of streams"
+    },
+    {
+      "park": "grsm",
+      "kind": "scenery",
+      "feature": "mountains",
+      "action": "add",
+      "reason": "NPS lists no topics for this park",
+      "source": "https://www.nps.gov/grsm/index.htm (park description)",
+      "quote": "World renowned for its diversity of plant and animal life, the beauty of its ancient mountains"
+    },
+    {
+      "park": "grsm",
+      "kind": "scenery",
+      "feature": "waterfalls",
+      "action": "add",
+      "reason": "NPS lists no topics for this park",
+      "source": "https://www.nps.gov/grsm/planyourvisit/waterfalls.htm",
+      "quote": "NPS page: Waterfalls (Great Smoky Mountains National Park)"
+    },
+    {
+      "park": "grsm",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/grsm/learn/nature/mammals.htm",
+      "quote": "r to respect all wildlife Stay at least 50 yards (150 feet) away from bears and 25 yards (75 feet) away from elk, it's the law. If your"
+    },
+    {
+      "park": "grsm",
+      "kind": "wildlife",
+      "feature": "birds",
+      "action": "add",
+      "reason": "NPS lists no topics for this park",
+      "source": "https://www.nps.gov/grsm/learn/nature/mammals.htm",
+      "quote": "usins. Both species are omnivores, feeding on a mix of small mammals, birds, insects, fruits, and nuts, and they play an important role"
+    },
+    {
+      "park": "grsm",
+      "kind": "wildlife",
+      "feature": "elk",
+      "action": "add",
+      "reason": "NPS lists no topics for this park",
+      "source": "https://www.nps.gov/grsm/learn/nature/mammals.htm",
+      "quote": "50 yards (150 feet) away from bears and 25 yards (75 feet) away from elk, it's the law. If your presence causes any wildlife to chan"
+    },
+    {
+      "park": "grsm",
+      "kind": "wildlife",
+      "feature": "fish",
+      "action": "add",
+      "reason": "NPS lists no topics for this park",
+      "source": "https://www.nps.gov/grsm/learn/nature/mammals.htm",
+      "quote": "ile swimmers primarily feed on crayfish, but their diet also includes fish such as hogsuckers and stonerollers. Want to help us learn"
+    },
+    {
+      "park": "grte",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/grte/learn/nature/mammals.htm",
+      "quote": "adside vantage points. Large predatory mammals like grizzly and black bears, wolves and mountain lions are typically more elusive. Uint"
+    },
+    {
+      "park": "grte",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/grte/learn/nature/mammals.htm",
+      "quote": "ng nps.gov Cancel Grand Teton National Park Contact Us Mammals A bull moose walks through the sage in Grand Teton. NPS Photo/J. Bonney"
+    },
+    {
+      "park": "havo",
+      "kind": "scenery",
+      "feature": "mountains",
+      "action": "add",
+      "reason": "Mentioned often on NPS pages but missing from NPS topics",
+      "source": "https://www.nps.gov/havo/index.htm (park description)",
+      "quote": "the park encompasses the summits of two of the world's most active volcanoes"
+    },
+    {
+      "park": "isro",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/isro/learn/nature/mammals.htm",
+      "quote": "S Exiting nps.gov Cancel Isle Royale National Park Contact Us Mammals Moose Beaver Beaver create important aquatic habitat for other is"
+    },
+    {
+      "park": "jotr",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/jotr/learn/nature/mammals.htm",
+      "quote": "ern Mule Deer Odocoileus hemionus fuliginatus mountains common Desert Bighorn Sheep Ovis canadensis nelsoni mountains uncommon Desert Big"
+    },
+    {
+      "park": "katm",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/katm/index.htm (park description)",
+      "quote": "human history and important habitat for salmon and thousands of brown bears."
+    },
+    {
+      "park": "kefj",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/kefj/learn/nature/animals.htm",
+      "quote": "home sweet home to an ice worm. Whales take flying lessons and black bears enjoy sledding without equipment down steep snow chutes. It"
+    },
+    {
+      "park": "kefj",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/kefj/learn/nature/animals.htm",
+      "quote": ", snowshoe hare, little brown bat, lynx, hoary marmot , marten, mink, moose , meadow jumping mouse, northern bog lemming, porcupine, sh"
+    },
+    {
+      "park": "kefj",
+      "kind": "wildlife",
+      "feature": "mountain_goats",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/kefj/learn/nature/animals.htm",
+      "quote": "Exiting nps.gov Cancel Kenai Fjords National Park Contact Us Animals Mountain goats are just a few of the amazing animals which can be found he"
+    },
+    {
+      "park": "kova",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/kova/learn/nature/mammals.htm",
+      "quote": "el Kobuk Valley National Park Contact Us Mammals Caribou, wolves, and bears oh my! Kobuk Valley is home to a wide array of wild mammals"
+    },
+    {
+      "park": "kova",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/kova/learn/nature/mammals.htm",
+      "quote": "migration each spring and fall. While the caribou are migrating, the moose are wading in the swampy areas feeding and keeping a close"
+    },
+    {
+      "park": "lacl",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/lacl/learn/nature/animals.htm",
+      "quote": "s.gov Cancel Lake Clark National Park & Preserve Contact Us Animals A bear splashes into a stream and emerges with a spawning salmon ."
+    },
+    {
+      "park": "lacl",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/lacl/learn/nature/animals.htm",
+      "quote": "nd Turquoise, Twin, and Snipe lakes, caribou can be a majestic sight. Dall Sheep Dall Sheep traverse higher elevations along the western fla"
+    },
+    {
+      "park": "lacl",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/lacl/learn/nature/animals.htm",
+      "quote": "nd throughout the park and preserve, except at the highest elevations Moose Moose can be found below timberline, especially in boggy an"
+    },
+    {
+      "park": "lavo",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/lavo/learn/nature/mammals.htm",
+      "quote": "anic National Park Contact Us Mammals Featured Mammals American Black Bear Lassen is home to an estimated 50 black bears! Sierra Nevad"
+    },
+    {
+      "park": "maca",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/maca/learn/nature/mammals.htm",
+      "quote": "tein and plant material such as fruits and vegetables. American black bear Ursus americanus Kentucky legend tells a story of a young p"
+    },
+    {
+      "park": "meve",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/meve/learn/nature/mammals.htm",
+      "quote": "ey are traditionally on the menu for large predators. Mountain lions, bears, coyotes, and even golden eagles have been known to hunt de"
+    },
+    {
+      "park": "mora",
+      "kind": "scenery",
+      "feature": "geothermal",
+      "action": "remove",
+      "reason": "NPS tags 'Geothermal' for summit steam vents, which visitors don't see; there are no visitor hot springs or geysers",
+      "source": "https://www.nps.gov/mora/learn/nature/index.htm",
+      "quote": ""
+    },
+    {
+      "park": "mora",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/mora/learn/nature/animals.htm",
+      "quote": "upland habitats. Some of the more popular mammals like elk and black bear range in many habitats throughout the summer. Mountain goat"
+    },
+    {
+      "park": "mora",
+      "kind": "wildlife",
+      "feature": "mountain_goats",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/mora/learn/nature/animals.htm",
+      "quote": "like elk and black bear range in many habitats throughout the summer. Mountain goats typically remain in alpine or subalpine life zones year-rou"
+    },
+    {
+      "park": "neri",
+      "kind": "scenery",
+      "feature": "canyons",
+      "action": "add",
+      "reason": "A canyon or gorge is the park's main feature; NPS tags it only as rock landscapes",
+      "source": "https://www.nps.gov/neri/index.htm (park description)",
+      "quote": "A rugged, whitewater river flowing northward through deep canyons, the New River is among the oldest rivers on the continent"
+    },
+    {
+      "park": "neri",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/neri/learn/nature/mammals.htm",
+      "quote": "n occasional river otter may sometimes be seen along the river. Black bears and bobcats are reclusive and mostly nocturnal. Coyotes and"
+    },
+    {
+      "park": "noca",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/noca/learn/nature/mammals.htm",
+      "quote": "n be found in the North Cascades. Three species ( gray wolf , grizzly bear , and Canada lynx) are listed as \"threatened\" or \"endangere"
+    },
+    {
+      "park": "noca",
+      "kind": "wildlife",
+      "feature": "mountain_goats",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/noca/learn/nature/mammals.htm",
+      "quote": "s (hoofed mammals) in the North Cascades. Occasionally elk, moose and mountain goats can be found here. In subalpine and alpine habitats, hoary"
+    },
+    {
+      "park": "olym",
+      "kind": "scenery",
+      "feature": "meadows",
+      "action": "add",
+      "reason": "Mentioned often on NPS pages but missing from NPS topics",
+      "source": "https://www.nps.gov/olym/learn/nature/animals.htm",
+      "quote": "rs, like deer, elk, cougars and bears, range from valleys to mountain meadows. Some, like the Olympic marmot only live in the high alpin"
+    },
+    {
+      "park": "olym",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/olym/learn/nature/animals.htm",
+      "quote": "pt to rescue wildlife yourself. We appreciate all reports of cougars, bears, and mountain goats. A bull Roosevelt elk in the Hoh Rain F"
+    },
+    {
+      "park": "romo",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/romo/learn/nature/mammals.htm",
+      "quote": "er, 67 mammal species are known to be native to the area, but grizzly bears, gray wolves and bison were locally extirpated in the 19th"
+    },
+    {
+      "park": "romo",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/romo/learn/nature/mammals.htm",
+      "quote": "earn more about these iconic animals in the park. Elk Learn about elk Bighorn Sheep Bighorn Sheep Rams Mule deer Learn about Mule Deer Ye"
+    },
+    {
+      "park": "romo",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/romo/learn/nature/mammals.htm",
+      "quote": "ries. The lynx and wolverine are either extirpated or extremely rare. Moose are now commonly seen in the park, but they were not histor"
+    },
+    {
+      "park": "sagu",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/sagu/learn/nature/mammals.htm",
+      "quote": "and javelina. Check out our mammal photo gallery! Javelina Bats Black Bear Bobcats and Mountain Lions Rabbits Squirrels and Chipmunks"
+    },
+    {
+      "park": "seki",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/seki/learn/nature/mammals.htm",
+      "quote": "e lowest elevations in the park to higher than 10,000 feet. NPS Photo Bears The American black bear is an omnivore (eating both plants"
+    },
+    {
+      "park": "shen",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/shen/learn/nature/mammals.htm",
+      "quote": "e elusive, remaining largely out of sight until darkness falls. Black bears and bobcats, though sometimes active during the day, seem t"
+    },
+    {
+      "park": "thro",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/thro/learn/nature/mammals.htm",
+      "quote": "nes are seen high in the canopy of trees eating twigs. Big Horn Sheep Bighorn sheep are found in steep badlands terrain along the Little"
+    },
+    {
+      "park": "voya",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/voya/learn/nature/mammals.htm",
+      "quote": "s of land and water . A lucky visitor may catch a glimpse of a wolf , bear, deer, or moose taking a mid-day swim to an island, since t"
+    },
+    {
+      "park": "voya",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/voya/learn/nature/mammals.htm",
+      "quote": "ater . A lucky visitor may catch a glimpse of a wolf , bear, deer, or moose taking a mid-day swim to an island, since these animals are"
+    },
+    {
+      "park": "wrst",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/wrst/learn/nature/mammals.htm",
+      "quote": "t makes Alaska so special is that all three species of North American bears flourish here. There is a chance that you may be lucky enou"
+    },
+    {
+      "park": "wrst",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/wrst/learn/nature/mammals.htm",
+      "quote": "ancel Wrangell - St Elias National Park & Preserve Contact Us Mammals Dall sheep foraging on lichens and plants in the rugged, mountainous t"
+    },
+    {
+      "park": "wrst",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/wrst/learn/nature/mammals.htm",
+      "quote": "xcellent habitat. Look for them along rocky ridges and mountainsides. Moose are often seen near willow bogs and lakes. Other species of"
+    },
+    {
+      "park": "wrst",
+      "kind": "wildlife",
+      "feature": "mountain_goats",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/wrst/learn/nature/mammals.htm",
+      "quote": "en near willow bogs and lakes. Other species of large mammals include mountain goats, caribou, wolves, and two herds of transplanted bison. One"
+    },
+    {
+      "park": "yell",
+      "kind": "scenery",
+      "feature": "canyons",
+      "action": "add",
+      "reason": "The Grand Canyon of the Yellowstone is a main sight",
+      "source": "https://www.nps.gov/yell/planyourvisit/hiking.htm",
+      "quote": "Canyon Hikes: Hike around the Grand Canyon of the Yellowstone River to see mountains and canyons."
+    },
+    {
+      "park": "yell",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/yell/learn/nature/mammals.htm",
+      "quote": "r, pronghorn, and white-tailed deer) and seven large predators (black bears, Canada lynx, coyotes, grizzly bears, mountain lions, wolve"
+    },
+    {
+      "park": "yell",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/yell/learn/nature/mammals.htm",
+      "quote": "ator–prey complex of large mammals, including eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, prongh"
+    },
+    {
+      "park": "yell",
+      "kind": "wildlife",
+      "feature": "moose",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/yell/learn/nature/mammals.htm",
+      "quote": "mammals, including eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, pronghorn, and white-tailed dee"
+    },
+    {
+      "park": "yell",
+      "kind": "wildlife",
+      "feature": "mountain_goats",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/yell/learn/nature/mammals.htm",
+      "quote": ", including eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, pronghorn, and white-tailed deer) and seven lar"
+    },
+    {
+      "park": "yose",
+      "kind": "wildlife",
+      "feature": "bears",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/yose/learn/nature/mammals.htm",
+      "quote": "work in the 1920s by famous mammal researcher Joseph Grinnell. Black bears American black bears found in Yosemite have long been of in"
+    },
+    {
+      "park": "zion",
+      "kind": "wildlife",
+      "feature": "bighorn_sheep",
+      "action": "add",
+      "reason": "NPS describes it living in the park",
+      "source": "https://www.nps.gov/zion/learn/nature/mammals.htm",
+      "quote": "ammal, ranging from the petite kangaroo rat to the sturdy, surefooted bighorn sheep. The most frequent mammal sightings are mule deer, fo"
+    }
+  ]
+}

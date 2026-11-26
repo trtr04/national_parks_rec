@@ -1,0 +1,421 @@
+park_code,kind,feature,offered_as_choice,labelled,mentions,first_mention
+acad,scenery,mountains,True,True,17,"ous for its sunrises, sweeping coastal vistas, pink granite mountains , and diverse forests . However, wildlife calls those beau"
+acad,scenery,glaciers,True,False,1,"e the dynamics of many geologic processes, the power of the glaciers that carved its U-shaped valleys and cliffs, and the ongoi"
+acad,scenery,lakes_rivers,True,True,16,Learn about the remarkable lives of the loons that dot the lakes and ponds of Acadia. Mammals Acadia National Park is home t
+acad,scenery,waterfalls,True,False,0,
+acad,scenery,forests,True,True,11,"eeping coastal vistas, pink granite mountains , and diverse forests . However, wildlife calls those beautiful places 'home.' Y"
+acad,scenery,canyons,True,False,0,
+acad,scenery,rock_formations,True,True,6,"a is famous for its sunrises, sweeping coastal vistas, pink granite mountains , and diverse forests . However, wildlife calls t"
+acad,scenery,dunes,True,False,0,
+acad,scenery,coasts,True,True,37,"tact Us Animals Acadia is famous for its sunrises, sweeping coastal vistas, pink granite mountains , and diverse forests . Ho"
+acad,scenery,meadows,True,False,1,"e park’s mountains , lakes , streams , wetlands , forests , meadows, and coastlines contribute to the diversity of plants and"
+acad,scenery,geothermal,True,False,0,
+acad,scenery,caves,True,False,0,
+acad,scenery,night_sky,True,True,2,and ocean locations permit swimming on Mount Desert Island. Stargazing Interested in stargazing and astrophotography? Find out
+acad,scenery,fossils,True,False,0,
+acad,wildlife,birds,True,True,27,"life and learn more about the amazing animal species below. Birds With a record of 338 bird species encountered, Acadia Natio"
+acad,wildlife,elk,True,False,0,
+acad,wildlife,bison,True,False,0,
+acad,wildlife,wolves,True,False,0,
+acad,wildlife,wild_cats,True,False,2,"oons, bats, small rodents, coyotes, snowshoe hare, and even bobcat and have all been spotted here. Learn more about how to see"
+acad,wildlife,whales,True,False,2,"o Maine. Deeper in the ocean, marine mammals such as seals, whales, and porpoises join fish such as sunfish and can wow visito"
+acad,wildlife,turtles,True,False,3,brook trout. You may see one of Acadia's 7 reptiles such as turtles and snakes in our wetlands. A keen eye can spot of the par
+acad,wildlife,alligators,True,False,0,
+acad,wildlife,wild_horses,True,False,0,
+acad,wildlife,fish,True,True,10,"n, marine mammals such as seals, whales, and porpoises join fish such as sunfish and can wow visitors on the open sea. Simil"
+acad,wildlife,bears,True,False,1,rp eye out for movement to spot these park residents. Black bears are rarely seen in the park but there is a permanent year r
+acad,wildlife,moose,True,False,2,"ate family. This includes white-tailed deer and very rarely moose. As very large mammals that need a great deal of space, moo"
+acad,wildlife,mountain_goats,True,False,0,
+acad,wildlife,bighorn_sheep,True,False,0,
+arch,scenery,mountains,True,False,7,"er small desert rodents, skunks, ringtails, foxes, bobcats, mountain lions, bats, and owls. Animals that are most active at dawn"
+arch,scenery,glaciers,True,False,0,
+arch,scenery,lakes_rivers,True,False,2,"to riparian corridors like Courthouse Wash and the Colorado River (which forms the park’s southern boundary). In the desert,"
+arch,scenery,waterfalls,True,False,0,
+arch,scenery,forests,True,False,1,verbanks. The Western scrub-jay inhabits the pinyon-juniper forests of Arches year-round NPS/Neal Herbert Many birds favor the
+arch,scenery,canyons,True,False,5,"blue grosbeaks, yellow-breasted chats, spotted towhees, and canyon wrens fill these areas. You might see great blue herons hun"
+arch,scenery,rock_formations,True,True,36,on section Skip to the footer section National Park Service Arches National Park Search Search This Site All NPS Exiting nps.g
+arch,scenery,dunes,True,False,0,
+arch,scenery,coasts,True,False,0,
+arch,scenery,meadows,True,False,2,"ominate. Say’s phoebes, black-throated sparrows and western meadowlarks frequent grasslands. Pinyon jays, scrub jays, juniper"
+arch,scenery,geothermal,True,False,0,
+arch,scenery,caves,True,False,0,
+arch,scenery,night_sky,True,True,1,"hrough fall. Rock Climbing Climbing routes and regulations. Stargazing Enjoy the park after dark. Last updated: April 29, 2025"
+arch,scenery,fossils,True,False,0,
+arch,wildlife,birds,True,True,14,"imals live here.The most frequently sighted animals include birds , lizards , and some small mammals , though seasons and wea"
+arch,wildlife,elk,True,False,0,
+arch,wildlife,bison,True,False,0,
+arch,wildlife,wolves,True,False,0,
+arch,wildlife,wild_cats,True,False,5,"most other small desert rodents, skunks, ringtails, foxes, bobcats, mountain lions, bats, and owls. Animals that are most act"
+arch,wildlife,whales,True,False,0,
+arch,wildlife,turtles,True,False,0,
+arch,wildlife,alligators,True,False,0,
+arch,wildlife,wild_horses,True,False,0,
+arch,wildlife,fish,True,False,1,"s. You might see great blue herons hunting the shallows for fish, while Cooper’s hawks deftly maneuver through the tangle of"
+arch,wildlife,bears,True,False,1,"tional Park. An unexpected sight in red rock country, black bears occasionally wander down from the nearby La Sal Mountains."
+arch,wildlife,moose,True,False,0,
+arch,wildlife,mountain_goats,True,False,0,
+arch,wildlife,bighorn_sheep,True,False,2,"ke mule deer, mountain lion sightings are very rare. Desert bighorn sheep live year-round in Arches, yet are rarely sighted. So"
+dena,scenery,mountains,True,True,4,the backcountry of Denali. Plan a Mount McKinley Expedition Mountaineering Plan an expedition to the top of North America! Find
+dena,scenery,glaciers,True,True,2,"ic--as landslides, glacially-fed braided rivers, and moving glaciers attest. There are also human impacts on the land, such as"
+dena,scenery,lakes_rivers,True,True,1,"ndscape is not static--as landslides, glacially-fed braided rivers, and moving glaciers attest. There are also human impacts o"
+dena,scenery,waterfalls,True,False,0,
+dena,scenery,forests,True,True,1,". Travelers along it see the relatively low-elevation taiga forest give way to high alpine tundra and snowy mountains, culmina"
+dena,scenery,canyons,True,False,0,
+dena,scenery,rock_formations,True,False,0,
+dena,scenery,dunes,True,False,0,
+dena,scenery,coasts,True,False,0,
+dena,scenery,meadows,True,True,2,"rowsing in the willow, throngs of caribou loping across the tundra, the iconic Dall sheep nestled high on the hillsides, formi"
+dena,scenery,geothermal,True,False,0,
+dena,scenery,caves,True,False,0,
+dena,scenery,night_sky,True,True,0,
+dena,scenery,fossils,True,True,2,"logy Learn about glaciers, earthquakes, landslides, and the fossils that tell the story of Denali's dinosaurs. Climate Change"
+dena,wildlife,birds,True,True,12,g nps.gov Cancel Denali National Park & Preserve Contact Us Birds NPS Photo Denali's avifauna includes migratory birds from a
+dena,wildlife,elk,True,False,0,
+dena,wildlife,bison,True,False,0,
+dena,wildlife,wolves,True,True,3,"iconic Dall sheep nestled high on the hillsides, formidable wolves on the prowl, and lumbering grizzly bears devouring blueber"
+dena,wildlife,wild_cats,True,False,1,"about research into Denali's medium-sized carnivores, like lynx, coyotes, and wolverines. Learn More About Mammals in Denal"
+dena,wildlife,whales,True,False,0,
+dena,wildlife,turtles,True,False,0,
+dena,wildlife,alligators,True,False,0,
+dena,wildlife,wild_horses,True,False,0,
+dena,wildlife,fish,True,False,1,Select a Species Category (optional): All Amphibians Birds Fish Mammals Reptiles Vascular Plants Get Checklist Get Full Lis
+dena,wildlife,bears,True,True,6,"ides, formidable wolves on the prowl, and lumbering grizzly bears devouring blueberries. Creatures Great and Small Other mamm"
+dena,wildlife,moose,True,True,3,"tiny shrews that can weigh as little as a penny to enormous moose that can weigh over 1,200+ pounds. The Big Five For many vi"
+dena,wildlife,mountain_goats,True,False,0,
+dena,wildlife,bighorn_sheep,True,True,2,"ow, throngs of caribou loping across the tundra, the iconic Dall sheep nestled high on the hillsides, formidable wolves on the pro"
+deva,scenery,mountains,True,True,48,ow do Desert Animals Survive? Desert Bighorn Sheep climbing mountain slopes. NPS photo Death Valley is one of the driest places
+deva,scenery,glaciers,True,False,0,
+deva,scenery,lakes_rivers,True,False,0,
+deva,scenery,waterfalls,True,False,0,
+deva,scenery,forests,True,False,2,"is thysanodes Roosts in caves, mines, and buildings;juniper forests and desert shrub. California myotis Myotis californicus Ro"
+deva,scenery,canyons,True,True,9,"d to simply drink less water. Roaming through mountains and canyons, bighorn sheep are able to go several days without drinkin"
+deva,scenery,rock_formations,True,False,0,
+deva,scenery,dunes,True,True,7,"ve at night. Nocturnal wildlife leaves behind clues on sand dunes. For example, you may find coyote tracks alongside those of"
+deva,scenery,coasts,True,False,0,
+deva,scenery,meadows,True,False,2,p at its desert oases and mountains. Birdwatching Seasons A meadowlark at Furnace Creek NPS / Bob Greenburg Spring Migration F
+deva,scenery,geothermal,True,False,0,
+deva,scenery,caves,True,False,6,"t NPS Photo BATS Fringed myotis Myotis thysanodes Roosts in caves, mines, and buildings;juniper forests and desert shrub. Cal"
+deva,scenery,night_sky,True,True,2,"s and water features, the Racetrack, Devil's Hole and more! Night Sky Half the park is after dark! Experience the beauty of dark"
+deva,scenery,fossils,True,True,0,
+deva,wildlife,birds,True,True,11,"kely place. Learn More About Death Valley Wildlife: Mammals Birds Amphibians Reptiles Fish Hottest, Driest, Lowest: How do De"
+deva,wildlife,elk,True,False,0,
+deva,wildlife,bison,True,False,0,
+deva,wildlife,wolves,True,False,0,
+deva,wildlife,wild_cats,True,False,4,"zon dorsatum Grapevine, Panamint, and Cottonwood Mountains. Bobcat NPS photo CARNIVORES Coyote Canis latrans From salt flats i"
+deva,wildlife,whales,True,False,0,
+deva,wildlife,turtles,True,True,6,"ing wastes in very concentrated urine and dry feces. Desert tortoise can live up to 80 years, yet most of their lives are spent"
+deva,wildlife,alligators,True,False,0,
+deva,wildlife,wild_horses,True,False,0,
+deva,wildlife,fish,True,True,2,"ut Death Valley Wildlife: Mammals Birds Amphibians Reptiles Fish Hottest, Driest, Lowest: How do Desert Animals Survive? Des"
+deva,wildlife,bears,True,False,0,
+deva,wildlife,moose,True,False,0,
+deva,wildlife,mountain_goats,True,False,0,
+deva,wildlife,bighorn_sheep,True,True,6,"test, Driest, Lowest: How do Desert Animals Survive? Desert Bighorn Sheep climbing mountain slopes. NPS photo Death Valley is o"
+ever,scenery,mountains,True,False,0,
+ever,scenery,glaciers,True,False,0,
+ever,scenery,lakes_rivers,True,True,4,"ys been associated with birds . The warm, shallow, and vast River of Grass has attracted all types of birds to this region fo"
+ever,scenery,waterfalls,True,False,0,
+ever,scenery,forests,True,True,5,rk. Many species commonly associated with drier habitats of forest and fields have adapted to the semi-aquatic environment tha
+ever,scenery,canyons,True,False,0,
+ever,scenery,rock_formations,True,False,0,
+ever,scenery,dunes,True,False,0,
+ever,scenery,coasts,True,True,3,"ew inches can influence which ecosystems develop. Along the coast, salt plays a role. Water Water is the lifeblood of the Eve"
+ever,scenery,meadows,True,True,2,"to see white-tailed deer foraging for food in the sawgrass prairie, and bobcat can occasionally be seen foraging in the mangro"
+ever,scenery,geothermal,True,False,0,
+ever,scenery,caves,True,False,0,
+ever,scenery,night_sky,True,True,0,
+ever,scenery,fossils,True,False,0,
+ever,wildlife,birds,True,True,42,Exiting nps.gov Cancel Everglades National Park Contact Us Birds The name Everglades has always been associated with birds .
+ever,wildlife,elk,True,False,0,
+ever,wildlife,bison,True,False,0,
+ever,wildlife,wolves,True,False,0,
+ever,wildlife,wild_cats,True,True,5,"-tailed deer foraging for food in the sawgrass prairie, and bobcat can occasionally be seen foraging in the mangroves. Only on"
+ever,wildlife,whales,True,False,4,"razers nibbling in the park’s drier corners. Order Cetacea (whales, dolphins, and porpoises) Short-finned pilot whale Globicep"
+ever,wildlife,turtles,True,True,2,"mnivores and their diets vary, although the raccoon prefers turtle eggs and small aquatic animals. The opossum is the only mar"
+ever,wildlife,alligators,True,True,1,"es. Light And Sound Sunsets, starry skies, rolling thunder, alligator bellows, and singing songbirds: the Everglades treats your"
+ever,wildlife,wild_horses,True,False,0,
+ever,wildlife,fish,True,True,7,"d found in the park. Unlike wading birds that prefer to eat fish, the ibis dines mostly on crayfish. This attractive white b"
+ever,wildlife,bears,True,False,1,A crafty climber blending into the forest’s twilight. Black bear Ursus americanus 🟩 C A hulking wanderer foraging through th
+ever,wildlife,moose,True,False,0,
+ever,wildlife,mountain_goats,True,False,0,
+ever,wildlife,bighorn_sheep,True,False,0,
+glac,scenery,mountains,True,True,26,W West of Continental Divide F Fall (September-November) A Mountainous areas above treeline W Winter (December-February) Specia
+glac,scenery,glaciers,True,True,66,on section Skip to the footer section National Park Service Glacier National Park Search Search This Site All NPS Exiting nps.g
+glac,scenery,lakes_rivers,True,True,10,"plants and animals. Both Glacier National Park and Waterton Lakes National Park, across the border in Canada, were designated"
+glac,scenery,waterfalls,True,True,0,
+glac,scenery,forests,True,True,8,"ark large—over a million acres—but the surrounding national forests, Wilderness Areas, and Canadian protected lands ensure tha"
+glac,scenery,canyons,True,False,0,
+glac,scenery,rock_formations,True,True,3,"n Rough-winged Swallow # E,W u u u Bank Swallow # E,W u u u Cliff Swallow # E,W,A c c u Barn Swallow # E,W c c u Chickadees C"
+glac,scenery,dunes,True,False,0,
+glac,scenery,coasts,True,False,0,
+glac,scenery,meadows,True,True,5,"mation on everything from the large and majestic elk of the prairies, to the small stonefly of glacier-fed streams. Amphibians"
+glac,scenery,geothermal,True,False,0,
+glac,scenery,caves,True,False,0,
+glac,scenery,night_sky,True,True,0,
+glac,scenery,fossils,True,True,1,e different types of forest in different parts of the park. Fossils Learn what Glacier and the Bahamas have in common. Geologi
+glac,wildlife,birds,True,True,14,streams. Amphibians Glacier hosts 6 species of amphibians. Birds There are 276 species of birds are found in the park. Fish
+glac,wildlife,elk,True,True,7,"more information on everything from the large and majestic elk of the prairies, to the small stonefly of glacier-fed strea"
+glac,wildlife,bison,True,False,0,
+glac,wildlife,wolves,True,False,0,
+glac,wildlife,wild_cats,True,True,14,characteristic bugle call is often heard during this time. Lynx USFWS Lynx Lynx canadensis Rarely seen in the continental U
+glac,wildlife,whales,True,False,0,
+glac,wildlife,turtles,True,False,0,
+glac,wildlife,alligators,True,False,0,
+glac,wildlife,wild_horses,True,False,0,
+glac,wildlife,fish,True,True,3,Birds There are 276 species of birds are found in the park. Fish Glacier's waters host a complicated mix of native and invas
+glac,wildlife,bears,True,True,6,995 as a World Heritage Site . Animals Lions and eagles and bears. Oh my. Plants The grass is always greener in Glacier! Envi
+glac,wildlife,moose,True,True,2,Glacier National Park Contact Us Mammals People watching a moose in Fishercap Lake NPS Overview Glacier National Park is hom
+glac,wildlife,mountain_goats,True,True,5,lynx scaring prey out of hiding while the others attack. A Mountain Goat (Oreamnos americanus) NPS Mountain Goats Oreamnos americanu
+glac,wildlife,bighorn_sheep,True,True,4,zed pelt. Read about how beavers impact their environment . Bighorn sheep NPS/Tim Rains Bighorn Sheep Ovis canadensis Rocky Mou
+grca,scenery,mountains,True,False,10,the fall of 2007. Learn about Eric's research on the park's mountain lions and share in our remembrance of this great man. Park
+grca,scenery,glaciers,True,False,0,
+grca,scenery,lakes_rivers,True,True,17,or raptor conservation efforts. Riparian Birds The Colorado River and its dozens of tributary streams create important ripari
+grca,scenery,waterfalls,True,False,0,
+grca,scenery,forests,True,True,7,"monitors the bird community in Grand Canyon's Mixed conifer forest, Pinyon-juniper woodland Birds of Prey or Raptors The Grand"
+grca,scenery,canyons,True,True,130,tion Skip to the footer section National Park Service Grand Canyon National Park Search Search This Site All NPS Exiting nps.g
+grca,scenery,rock_formations,True,True,1,ardenas Camp Restoration Project here. Learn about the 2013 Granite Camp / Monument Creek Project here. Grand Canyon Seeps and
+grca,scenery,dunes,True,False,0,
+grca,scenery,coasts,True,False,0,
+grca,scenery,meadows,True,True,2,"8,200 feet, a spruce-fir forest tops out the park. Montane meadows and subalpine grassland communities are rare and located o"
+grca,scenery,geothermal,True,False,0,
+grca,scenery,caves,True,True,2,"ast array of geologic features and rock types, and numerous caves containing extensive and significant geological, paleontolo"
+grca,scenery,night_sky,True,True,0,
+grca,scenery,fossils,True,True,2,"ree of the four eras of geological time, A rich and diverse fossil record, A vast array of geologic features and rock types, a"
+grca,wildlife,birds,True,True,21,"xiting nps.gov Cancel Grand Canyon National Park Contact Us Birds Because of its wide variety of ecosystems, Grand Canyon Nat"
+grca,wildlife,elk,True,True,7,"many people think. Most visitors to the park see mule deer, elk, and squirrels, but many of Grand Canyon's mammals are secr"
+grca,wildlife,bison,True,True,12,"(135 kg), though two nonnative species living in the park, bison and elk are larger. Though bighorn are generally associated"
+grca,wildlife,wolves,True,False,0,
+grca,wildlife,wild_cats,True,True,9,the fall of 2007. Learn about Eric's research on the park's mountain lions and share in our remembrance of this great man. Park staff
+grca,wildlife,whales,True,False,0,
+grca,wildlife,turtles,True,False,0,
+grca,wildlife,alligators,True,False,0,
+grca,wildlife,wild_horses,True,False,0,
+grca,wildlife,fish,True,True,5,"nt, 355 bird, 89 mammalian, 47 reptile, 9 amphibian, and 17 fish species are found in park. Grand Canyon Species List × Spec"
+grca,wildlife,bears,True,False,0,
+grca,wildlife,moose,True,False,0,
+grca,wildlife,mountain_goats,True,False,0,
+grca,wildlife,bighorn_sheep,True,True,5,ight skies to view the only mammals capable of true flight. Bighorn Sheep thrive in the desert scrub of the Grand Canyon. NPS B
+grsm,scenery,mountains,True,True,57,kip to the footer section National Park Service Great Smoky Mountains National Park Search Search This Site All NPS Exiting nps.
+grsm,scenery,glaciers,True,False,2,"nd animals that were displaced from their northern homes by glaciers in the last ice age around 10,000 years ago. In terms of w"
+grsm,scenery,lakes_rivers,True,True,9,"ca. Successfully reintroduced species such as elk, northern river otters, and peregrine falcons. A refuge for rare & endanger"
+grsm,scenery,waterfalls,True,True,6,"ssippi River. In the Smokies high country, over 85"" of rain falls on average each year, feeding over 2,100 miles of rushing m"
+grsm,scenery,forests,True,True,19,blers can be seen foraging in mixed pine and pine dominated forests. Warren Bielenberg A Haven for Avian Diversity Great Smoky
+grsm,scenery,canyons,True,False,0,
+grsm,scenery,rock_formations,True,False,3,d Warbler Chimney Swift Chipping Sparrow Chuck-will's-widow Cliff Swallow Common Goldeneye Common Grackle Common Merganser Co
+grsm,scenery,dunes,True,False,0,
+grsm,scenery,coasts,True,False,0,
+grsm,scenery,meadows,True,False,9,ir breeding or wintering grounds like Kentucky Warblers and Prairie Warblers. Pine Warblers can be seen foraging in mixed pine
+grsm,scenery,geothermal,True,False,0,
+grsm,scenery,caves,True,False,2,"s. During the colder months, some species hibernate in park caves, hollow trees, or in leaf litter on the ground, while other"
+grsm,scenery,night_sky,True,False,0,
+grsm,scenery,fossils,True,False,0,
+grsm,wildlife,birds,True,True,49,arn more about the densest black bear population in the US. Birds Learn about the incredible biodiversity of birds in the Smo
+grsm,wildlife,elk,True,True,12,"ars. Visitors may encounter black bears, white-tailed deer, elk, chipmunks, squirrels, and bats. Birdwatchers are especiall"
+grsm,wildlife,bison,True,False,1,"ch as mountain lions, gray wolves, red wolves, fishers, and bison—once thrived here but have since disappeared. Their loss re"
+grsm,wildlife,wolves,True,False,5,"beige to rusty red, sometimes leading to confusion with red wolves, which no longer live in the park. Originally native to the"
+grsm,wildlife,wild_cats,True,False,6,"ncluding white-nose syndrome , a deadly fungal disease. NPS Bobcat Slightly larger than a house cat, this elusive wild feline"
+grsm,wildlife,whales,True,False,0,
+grsm,wildlife,turtles,True,False,1,"al group that keeps the Smokies thriving. Reptiles Meet the turtles, snakes, and lizards that call the Smokies home. Fish Lear"
+grsm,wildlife,alligators,True,False,1,"es. The remaining wolves were relocated to North Carolina’s Alligator River National Wildlife Refuge, where conservation efforts"
+grsm,wildlife,wild_horses,True,False,0,
+grsm,wildlife,fish,True,True,14,of their usual range. Its streams also support native brook trout and several rare fish species reintroduced through conserva
+grsm,wildlife,bears,True,True,16,"de variety of animals, from tiny salamanders to large black bears. Visitors may encounter black bears, white-tailed deer, elk"
+grsm,wildlife,moose,True,False,0,
+grsm,wildlife,mountain_goats,True,False,0,
+grsm,wildlife,bighorn_sheep,True,False,0,
+havo,scenery,mountains,True,True,27,on Skip to the footer section National Park Service Hawaiʻi Volcanoes National Park Search Search This Site All NPS Exiting np
+havo,scenery,glaciers,True,False,0,
+havo,scenery,lakes_rivers,True,False,0,
+havo,scenery,waterfalls,True,False,0,
+havo,scenery,forests,True,False,3,ious existence of Hawai‘i's native birdlife Native Hawaiian Forest Birds The unique native birds found in the rainforests of H
+havo,scenery,canyons,True,False,0,
+havo,scenery,rock_formations,True,True,0,
+havo,scenery,dunes,True,False,0,
+havo,scenery,coasts,True,True,9,"nents never succeeded in making the journey to the Hawaiian Islands. Yet for those with the right survival strategy, these rem"
+havo,scenery,meadows,True,False,0,
+havo,scenery,geothermal,True,False,0,
+havo,scenery,caves,True,False,0,
+havo,scenery,night_sky,True,False,0,
+havo,scenery,fossils,True,False,0,
+havo,wildlife,birds,True,True,17,"of Hawaiian native species including a host of fascinating birds, carnivorous caterpillars, the largest dragonfly in the Uni"
+havo,wildlife,elk,True,False,0,
+havo,wildlife,bison,True,False,0,
+havo,wildlife,wolves,True,False,0,
+havo,wildlife,wild_cats,True,False,0,
+havo,wildlife,whales,True,False,0,
+havo,wildlife,turtles,True,False,1,"States, crickets partial to new lava flows, endangered sea turtles and just one native terrestrial mammal - a bat. Many organ"
+havo,wildlife,alligators,True,False,0,
+havo,wildlife,wild_horses,True,False,0,
+havo,wildlife,fish,True,False,1,Select a Species Category (optional): All Amphibians Birds Fish Mammals Reptiles Vascular Plants Get Checklist Get Full Lis
+havo,wildlife,bears,True,False,0,
+havo,wildlife,moose,True,False,0,
+havo,wildlife,mountain_goats,True,False,0,
+havo,wildlife,bighorn_sheep,True,False,0,
+mora,scenery,mountains,True,True,22,nd black bear range in many habitats throughout the summer. Mountain goats typically remain in alpine or subalpine life zones ye
+mora,scenery,glaciers,True,True,14,"rs). This final alpine zone is characterized by snowfields, glaciers, and bare rock outcrops. However, many specialized plant c"
+mora,scenery,lakes_rivers,True,True,12,"irds, landscape dynamics, glaciers, water quality, mountain lakes, forests, subalpine vegetation, and climate. Embed Embed Vi"
+mora,scenery,waterfalls,True,True,2,", can play a big role in flooding and other river behavior. Waterfalls Explore a few of Mount Rainier's many waterfalls! Geologic"
+mora,scenery,forests,True,True,27,fforts are underway to restore native Pacific fisher to the forests of the south Cascades and Olympic Peninsula. There is also
+mora,scenery,canyons,True,False,0,
+mora,scenery,rock_formations,True,False,0,
+mora,scenery,dunes,True,False,0,
+mora,scenery,coasts,True,False,2,ier National Park through these online nature guides. North Coast and Cascades Science Learning Network Learn more about the
+mora,scenery,meadows,True,True,20,"zone transitions away from forested terrain into subalpine meadows. Clumps of mixed forest remain among the meadows, made up"
+mora,scenery,geothermal,True,False,0,
+mora,scenery,caves,True,False,0,
+mora,scenery,night_sky,True,True,0,
+mora,scenery,fossils,True,False,0,
+mora,wildlife,birds,True,True,47,n about the reptile species of Mount Rainier National Park. Birds of Mount Rainier Birds Learn more about the bird species of
+mora,wildlife,elk,True,True,2,d in upland habitats. Some of the more popular mammals like elk and black bear range in many habitats throughout the summer
+mora,wildlife,bison,True,False,0,
+mora,wildlife,wolves,True,False,1,"especially kits), fisher, cougar, bear, wolverine, coyotes, wolves, western toad, and western bumblebee. Thank you! Submit a w"
+mora,wildlife,wild_cats,True,True,3,"ling with potentially dangerous large mammals like bear and mountain lions. Also, to help protect yourself as well as protect the hea"
+mora,wildlife,whales,True,False,0,
+mora,wildlife,turtles,True,False,0,
+mora,wildlife,alligators,True,False,0,
+mora,wildlife,wild_horses,True,False,0,
+mora,wildlife,fish,True,True,11,more about the bird species of Mount Rainier National Park Fish of Mount Rainier Fish Learn more about the fish species of
+mora,wildlife,bears,True,True,5,bitats. Some of the more popular mammals like elk and black bear range in many habitats throughout the summer. Mountain goat
+mora,wildlife,moose,True,False,0,
+mora,wildlife,mountain_goats,True,True,2,nd black bear range in many habitats throughout the summer. Mountain goats typically remain in alpine or subalpine life zones year-ro
+mora,wildlife,bighorn_sheep,True,False,0,
+noca,scenery,mountains,True,True,13,"neotropical migrants. Fish and amphibians lurk in the clear mountain lakes and streams. The rich forests, rocky slopes and clean"
+noca,scenery,glaciers,True,True,6,"a wide spectrum of habitats. The relatively new mountains, glaciers and streams of North Cascades lie near a dynamic interface"
+noca,scenery,lakes_rivers,True,True,17,"al migrants. Fish and amphibians lurk in the clear mountain lakes and streams. The rich forests, rocky slopes and clean water"
+noca,scenery,waterfalls,True,False,0,
+noca,scenery,forests,True,True,10,diverse array of ecosystems ranging from wet temperate rainforests to dry ponderosa pine forests and a diverse array of anima
+noca,scenery,canyons,True,False,0,
+noca,scenery,rock_formations,True,False,1,"lopes and clean waters teem with invertebrate life, such as butterflies, dragonflies, stoneflies and mayflies. Each creature,"
+noca,scenery,dunes,True,False,0,
+noca,scenery,coasts,True,False,0,
+noca,scenery,meadows,True,False,2,milies can be found in park habitats that range from alpine meadows to low elevation forests and wetlands. Three species (bald
+noca,scenery,geothermal,True,False,0,
+noca,scenery,caves,True,False,0,
+noca,scenery,night_sky,True,False,0,
+noca,scenery,fossils,True,False,0,
+noca,wildlife,birds,True,True,11,"pikas delight park visitors in abundance. A wide variety of birds breed within the park boundaries, including birds of prey s"
+noca,wildlife,elk,True,False,1,"ulates (hoofed mammals) in the North Cascades. Occasionally elk, moose and mountain goats can be found here. In subalpine a"
+noca,wildlife,bison,True,False,0,
+noca,wildlife,wolves,True,True,4,"t home in these environments. Elusive mammals like the gray wolf, fisher and wolverine wander the wilderness in small number"
+noca,wildlife,wild_cats,True,True,5,"marmots are common sights while creatures like wolverines, cougars, and wolves are very elusive. Birds Over 200 species of bi"
+noca,wildlife,whales,True,False,0,
+noca,wildlife,turtles,True,False,0,
+noca,wildlife,alligators,True,False,0,
+noca,wildlife,wild_horses,True,False,0,
+noca,wildlife,fish,True,True,5,grine falcons as well as a variety of neotropical migrants. Fish and amphibians lurk in the clear mountain lakes and streams
+noca,wildlife,bears,True,True,5,about the diverse animals that live in the North Cascades. Bear Safety Learn more how to stay safe in bear country. Plants
+noca,wildlife,moose,True,False,1,"s (hoofed mammals) in the North Cascades. Occasionally elk, moose and mountain goats can be found here. In subalpine and alpi"
+noca,wildlife,mountain_goats,True,True,2,"ys an intricate role in the North Cascades, whether it is a mountain goat or a banana slug. North Cascades is home to approximately 7"
+noca,wildlife,bighorn_sheep,True,False,0,
+olym,scenery,mountains,True,True,14,"yourself. We appreciate all reports of cougars, bears, and mountain goats. A bull Roosevelt elk in the Hoh Rain Forest. NPS Pho"
+olym,scenery,glaciers,True,True,4,"encompassing three distinctly different ecosystems: rugged glacier-capped mountains, wild Pacific coast, and magnificent old-g"
+olym,scenery,lakes_rivers,True,True,12,"like the Olympic marmot only live in the high alpine. Park lakes, streams, and rivers are home to some of the healthiest run"
+olym,scenery,waterfalls,True,True,1,"ural Features & Ecosystems Explore Olympic's rivers, lakes, waterfalls, forests, glaciers, and Pacific coast. Wildland Fire Fires"
+olym,scenery,forests,True,True,22,"s, and mountain goats. A bull Roosevelt elk in the Hoh Rain Forest. NPS Photo Olympic National Park and its surroundings are h"
+olym,scenery,canyons,True,False,0,
+olym,scenery,rock_formations,True,False,0,
+olym,scenery,dunes,True,False,0,
+olym,scenery,coasts,True,True,18,"phins, sea lions, seals, and sea otters feed in the Pacific Ocean. Some occasionally haul out on the coast to rest or moult."
+olym,scenery,meadows,True,True,7,"eer, elk, cougars and bears, range from valleys to mountain meadows. Some, like the Olympic marmot only live in the high alpin"
+olym,scenery,geothermal,True,True,0,
+olym,scenery,caves,True,False,0,
+olym,scenery,night_sky,True,True,1,"ystems and history with a ranger during scheduled programs. Night Sky Programs Away from the city lights, join a ranger and gaze"
+olym,scenery,fossils,True,False,0,
+olym,wildlife,birds,True,True,11,"ns of Pacific salmon outside of Alaska. Over 300 species of birds live in the area at least part of the year, from tiny pengu"
+olym,wildlife,elk,True,True,2,"rts of cougars, bears, and mountain goats. A bull Roosevelt elk in the Hoh Rain Forest. NPS Photo Olympic National Park and"
+olym,wildlife,bison,True,False,0,
+olym,wildlife,wolves,True,False,0,
+olym,wildlife,wild_cats,True,True,4,"t to rescue wildlife yourself. We appreciate all reports of cougars, bears, and mountain goats. A bull Roosevelt elk in the Ho"
+olym,wildlife,whales,True,True,1,"ings are home to a wide variety of wildlife. Just offshore, whales, dolphins, sea lions, seals, and sea otters feed in the Pac"
+olym,wildlife,turtles,True,False,0,
+olym,wildlife,alligators,True,False,0,
+olym,wildlife,wild_horses,True,False,0,
+olym,wildlife,fish,True,True,9,d rivers are home to some of the healthiest runs of Pacific salmon outside of Alaska. Over 300 species of birds live in the ar
+olym,wildlife,bears,True,True,4,"ue wildlife yourself. We appreciate all reports of cougars, bears, and mountain goats. A bull Roosevelt elk in the Hoh Rain F"
+olym,wildlife,moose,True,False,0,
+olym,wildlife,mountain_goats,True,False,3,"yourself. We appreciate all reports of cougars, bears, and mountain goats. A bull Roosevelt elk in the Hoh Rain Forest. NPS Photo Ol"
+olym,wildlife,bighorn_sheep,True,False,1,"irrels, lynx, red foxes, coyotes, wolverine, grizzly bears, bighorn sheep and historically, mountain goats, did not occur on th"
+yell,scenery,mountains,True,True,8,"-billed magpie, red-breasted nuthatch, American dipper, and mountain chickadee. A few species, such as common goldeneyes, bohemi"
+yell,scenery,glaciers,True,True,1,"lcano, geysers and other thermal features, earthquakes, and glaciers shape Yellowstone's landscape. Wildlife Learn about the pa"
+yell,scenery,lakes_rivers,True,True,12,nterior. Large flocks of Canada geese along the Yellowstone River accounted for 75% of all observations along the interior ro
+yell,scenery,waterfalls,True,True,0,
+yell,scenery,forests,True,True,3,of sites that attract advertising males of several northern forest owl species. Surveys in 2024 observed the highest abundance
+yell,scenery,canyons,True,True,0,
+yell,scenery,rock_formations,True,True,0,
+yell,scenery,dunes,True,False,0,
+yell,scenery,coasts,True,False,3,nd other colonial nesting birds nest primarily on the Molly Islands in the southeast arm of Yellowstone Lake. Common Loon Loon
+yell,scenery,meadows,True,True,3,"ower Junction), Northeast Entrance (Tower Junction to Round Prairie), and the Yellowstone Route (Dunraven Pass to Mary Bay). In"
+yell,scenery,geothermal,True,True,8,"drothermal areas that contain about half the world's active geysers, the park also forms the core of the Greater Yellowstone E"
+yell,scenery,caves,True,False,0,
+yell,scenery,night_sky,True,True,0,
+yell,scenery,fossils,True,True,0,
+yell,wildlife,birds,True,True,85,Exiting nps.gov Cancel Yellowstone National Park Contact Us Birds Nearly 300 bird species have been sighted in Yellowstone Na
+yell,wildlife,elk,True,True,4,"ls, including eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, pronghorn, and white-tai"
+yell,wildlife,bison,True,True,5,"e mammals, including eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, pronghorn, and whit"
+yell,wildlife,wolves,True,True,4,"nx, coyotes, grizzly bears, mountain lions, wolverines, and wolves). The National Park Service’s goal is to maintain the ecolo"
+yell,wildlife,wild_cats,True,True,7,"tailed deer) and seven large predators (black bears, Canada lynx, coyotes, grizzly bears, mountain lions, wolverines, and wo"
+yell,wildlife,whales,True,False,0,
+yell,wildlife,turtles,True,False,0,
+yell,wildlife,alligators,True,False,0,
+yell,wildlife,wild_horses,True,False,0,
+yell,wildlife,fish,True,True,4,"decline of one of their primary food sources, the cutthroat trout in Yellowstone Lake. The park monitors golden eagles becaus"
+yell,wildlife,bears,True,True,8,"rn, and white-tailed deer) and seven large predators (black bears, Canada lynx, coyotes, grizzly bears, mountain lions, wolve"
+yell,wildlife,moose,True,True,4,"ncluding eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, pronghorn, and white-tailed dee"
+yell,wildlife,mountain_goats,True,True,4,"g eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, pronghorn, and white-tailed deer) and seven la"
+yell,wildlife,bighorn_sheep,True,True,4,"complex of large mammals, including eight ungulate species (bighorn sheep, bison, elk, moose, mountain goats, mule deer, prongh"
+yose,scenery,mountains,True,True,4,h for aquatic insects and minnows; or a flock of gregarious mountain chickadees and red-breasted nuthatches as they mob a tiny n
+yose,scenery,glaciers,True,True,4,"semite is a classic example of a glaciated landscape, where glaciers have carved the smooth domes of Tuolumne Meadows, the jagg"
+yose,scenery,lakes_rivers,True,True,7,"sequoia groves and biological diversity. Two Wild & Scenic Rivers, the Tuolumne and Merced rivers, begin in the park and flow"
+yose,scenery,waterfalls,True,True,4,"age Site in 1984, Yosemite is known for its granite cliffs, waterfalls, clear streams, giant sequoia groves and biological divers"
+yose,scenery,forests,True,True,12,ich habitats range from thick foothill chaparral to conifer forests to expanses of alpine rock. Animals feel at home in each l
+yose,scenery,canyons,True,False,0,
+yose,scenery,rock_formations,True,True,7,"such as hydrology, affect wildlife. Yosemite's precipitous cliffs provide important habitat for peregrine falcons, which hav"
+yose,scenery,dunes,True,False,0,
+yose,scenery,coasts,True,False,0,
+yose,scenery,meadows,True,True,9,"n. In Yosemite Valley, you'll find species that depend upon meadow habitat. Predators, in turn, are attracted to these areas."
+yose,scenery,geothermal,True,False,0,
+yose,scenery,caves,True,False,0,
+yose,scenery,night_sky,True,True,2,". Climbers here can enjoy an endless variety of challenges. Stargazing Yosemite National Park, miles from the nearest city ligh"
+yose,scenery,fossils,True,False,0,
+yose,wildlife,birds,True,True,39,eleven native and one-non-native species can be found here. Birds Calling all bird enthusiasts! An astounding 262 species of
+yose,wildlife,elk,True,False,0,
+yose,wildlife,bison,True,False,0,
+yose,wildlife,wolves,True,False,0,
+yose,wildlife,wild_cats,True,True,4,"ocations to learn more about fishers and help them survive. Mountain Lions Mountain lions—also called cougars, pumas or panthers—roam"
+yose,wildlife,whales,True,False,0,
+yose,wildlife,turtles,True,False,1,"versity of reptiles; you can find 22 species, including one turtle, seven lizards, one skink and 13 snakes here. Fish Native f"
+yose,wildlife,alligators,True,False,0,
+yose,wildlife,wild_horses,True,False,0,
+yose,wildlife,fish,True,True,7,"ng one turtle, seven lizards, one skink and 13 snakes here. Fish Native fish are only found in the lower elevations of Yosem"
+yose,wildlife,bears,True,True,4,"ornia endangered species legislation. Three species—grizzly bear, California red-legged frog, and foothill yellow-legged fro"
+yose,wildlife,moose,True,False,0,
+yose,wildlife,mountain_goats,True,False,0,
+yose,wildlife,bighorn_sheep,True,False,2,tense interest to park visitors and managers. Sierra Nevada bighorn sheep Sierra Nevada bighorn sheep are once again at home in
+zion,scenery,mountains,True,False,10,"at any time. Rangers answer phone calls from 10 am to 5 pm Mountain Time, but a ranger may not answer if they are already speak"
+zion,scenery,glaciers,True,False,0,
+zion,scenery,lakes_rivers,True,True,11,"found in Zion, three of which are only found in the Virgin River. Amphibians Despite the heat and dry conditions, over 30 sp"
+zion,scenery,waterfalls,True,False,1,"ffs, pine- and juniper-clad slopes, and seeps, springs, and waterfalls supporting lush and colorful hanging gardens. With an elev"
+zion,scenery,forests,True,False,1,e and raise their young in Zion's narrow canyons. Petrified Forest in the Southwest Desert The geologic formations of Zion--fo
+zion,scenery,canyons,True,True,19,"Zion has over 30 species of reptiles. Birds From condors to canyon wrens, Zion has over 250 species of birds. Fish There are e"
+zion,scenery,rock_formations,True,True,5,"andstone canyons. Zion also has 2,000-foot Navajo Sandstone cliffs, pine- and juniper-clad slopes, and seeps, springs, and wa"
+zion,scenery,dunes,True,False,1,aps the largest on the planet--covered the region. The sand dunes of this desert are now Zion's famous sculpted and colorful
+zion,scenery,coasts,True,False,0,
+zion,scenery,meadows,True,False,0,
+zion,scenery,geothermal,True,False,0,
+zion,scenery,caves,True,False,0,
+zion,scenery,night_sky,True,True,3,"ures to enjoy and learn about. From glittering stars in the night sky to untrampled Wilderness areas, there is more to Zion than"
+zion,scenery,fossils,True,True,1,state--live and raise their young in Zion's narrow canyons. Petrified Forest in the Southwest Desert The geologic formations of Z
+zion,wildlife,birds,True,True,24,"Zion is home to over 78 species of mammals, 291 species of birds, 37 species of reptiles and amphibians, and 8 species of fi"
+zion,wildlife,elk,True,False,0,
+zion,wildlife,bison,True,False,0,
+zion,wildlife,wolves,True,False,0,
+zion,wildlife,wild_cats,True,True,5,"you encounter wildlife in the park. Mammals From canids to cougars to chipmunks, over 70 species of mammals thrive in Zion. R"
+zion,wildlife,whales,True,False,0,
+zion,wildlife,turtles,True,True,0,
+zion,wildlife,alligators,True,False,0,
+zion,wildlife,wild_horses,True,False,0,
+zion,wildlife,fish,True,True,5,"ds, 37 species of reptiles and amphibians, and 8 species of fish. Masters in the art of desert heat evasion, many animals ta"
+zion,wildlife,bears,True,False,0,
+zion,wildlife,moose,True,False,0,
+zion,wildlife,mountain_goats,True,False,0,
+zion,wildlife,bighorn_sheep,True,True,3,"ging from the petite kangaroo rat to the sturdy, surefooted bighorn sheep. The most frequent mammal sightings are mule deer, fo"

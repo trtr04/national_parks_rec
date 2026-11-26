@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { activeCount, buildRequest, distanceToReach, readPrefs, toggle, writePrefs } from "./FindParkPage.jsx";
 
 const base = {
-  month: 7, activity: "hiking", origin: "", maxMiles: "", temperature: "",
+  month: 7, date: "", activity: "hiking", origin: "", maxMiles: "", temperature: "",
   scenery: [], wildlife: [], amenities: [], includePoor: false,
 };
 

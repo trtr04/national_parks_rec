@@ -1,7 +1,10 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import TrailMap from "../components/TrailMap.jsx";
 import { PhotoTile, TrailChips, formatHours, npsConditionsUrl } from "../components/TrailBits.jsx";
 import { ErrorMessage, Loading, Panel } from "../components/StateMessage.jsx";
+import TripBar from "../components/TripBar.jsx";
+import { readHikePrefs, readPrefs, trailScenery, tripQuery } from "../services/trip.js";
 import { api } from "../services/api.js";
 import { useApi } from "../services/useApi.js";
 import { ParkPanel } from "./TrailsPage.jsx";
@@ -33,6 +36,48 @@ export function routeNotes(trail) {
   return notes;
 }
 
+/** "Why this hike fits you": the trail's reasons for the visitor's choices, or why it doesn't fit. */
+function FitNote({ trail, prefs, hike }) {
+  const fit = useApi(
+    (signal) =>
+      api.recommendTrails(
+        { park_code: trail.park_code, max_difficulty: hike.level, time_bucket: hike.time, scenery: trailScenery(prefs), limit: 50 },
+        { signal },
+      ),
+    [trail.park_code, hike.level, hike.time, prefs.scenery.join(",")],
+  );
+  if (!fit.data) return null;
+  const match = fit.data.results.find((r) => r.trail_id === trail.trail_id);
+  const miss = fit.data.excluded[trail.trail_id];
+  if (!match && !miss) return null;
+  return (
+    <div className={`rounded-xl border px-4 py-3 ${match ? "border-spruce/30 bg-[#e6f1dd]" : "border-ochre/30 bg-ochre-soft"}`}>
+      <p className="font-semibold">{match ? `Why this hike fits you · Match ${Math.round(match.score)}` : "This hike is outside your choices"}</p>
+      <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-ink">
+        {(match ? match.reasons : [miss.reason]).map((r) => <li key={r}>{r}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+function ShareButton() {
+  const [copied, setCopied] = useState(false);
+  async function share() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copy this link:", window.location.href);
+    }
+  }
+  return (
+    <button type="button" onClick={share} className="rounded-lg border border-line px-3 py-2 text-center text-sm font-medium text-ink hover:border-lichen">
+      {copied ? "Link copied" : "Share this hike"}
+    </button>
+  );
+}
+
 function Stat({ label, value }) {
   return (
     <div className="rounded-lg bg-sky-soft/70 px-3 py-2">
@@ -45,6 +90,11 @@ function Stat({ label, value }) {
 export default function TrailPage() {
   const { trailId } = useParams();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const prefs = readPrefs(params);
+  const hike = readHikePrefs(params);
+  const hasChoices = params.has("level") || params.has("time");
+  const query = tripQuery(prefs, hasChoices ? hike : null);
   const trail = useApi((signal) => api.getTrail(trailId, { signal }), [trailId]);
   const parkCode = trail.data?.park_code;
   const catalog = useApi((signal) => api.parkTrails(parkCode, { signal }), [parkCode], Boolean(parkCode));
@@ -55,7 +105,7 @@ export default function TrailPage() {
     return (
       <div className="mx-auto max-w-6xl space-y-4 px-4 py-12 sm:px-6">
         <ErrorMessage error={trail.error} onRetry={trail.error.status === 404 ? null : trail.reload} />
-        <Link to="/trails" className="inline-block font-medium text-sky underline">← Back to all trails</Link>
+        <Link to={`/find?${tripQuery(prefs)}`} className="inline-block font-medium text-sky underline">← Back to parks for your trip</Link>
       </div>
     );
   }
@@ -68,6 +118,7 @@ export default function TrailPage() {
 
   return (
     <div>
+      <TripBar prefs={prefs} />
       <header
         className="relative bg-spruce-deep bg-cover bg-center px-4 pb-8 pt-28 text-paper sm:px-6"
         style={
@@ -77,8 +128,8 @@ export default function TrailPage() {
         }
       >
         <div className="mx-auto max-w-6xl">
-          <Link to="/trails" className="mb-6 inline-block rounded-lg bg-paper/90 px-3 py-1.5 text-sm font-medium text-ink hover:bg-paper">
-            ← Back to all trails and the map
+          <Link to={`/parks/${t.park_code}?${query}#hikes`} className="mb-6 inline-block rounded-lg bg-paper/90 px-3 py-1.5 text-sm font-medium text-ink hover:bg-paper">
+            ← Back to {t.park_name.replace(" National Park", "")} hikes
           </Link>
           <p className="text-xs font-semibold uppercase tracking-wide text-[#ffd84a]">
             {t.area} · {t.park_name}
@@ -103,7 +154,7 @@ export default function TrailPage() {
               routes={mapRoutes}
               trails={mapTrails}
               selectedId={t.trail_id}
-              onSelect={(id) => id !== t.trail_id && navigate(`/trails/${id}`)}
+              onSelect={(id) => id !== t.trail_id && navigate(`/trails/${id}?${query}`)}
               height={520}
             />
           </div>
@@ -115,6 +166,7 @@ export default function TrailPage() {
         </section>
 
         <section aria-label="About this trail" className="space-y-4">
+          {hasChoices && <FitNote trail={t} prefs={prefs} hike={hike} />}
           {t.alert && (
             <Panel tone="notice" title="NPS notice">{t.alert}</Panel>
           )}
@@ -148,29 +200,30 @@ export default function TrailPage() {
             </details>
           )}
           <div className="grid gap-2 sm:grid-cols-2">
-            <a
-              href={npsConditionsUrl(t.park_code)}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg bg-spruce px-3 py-2 text-center text-sm font-medium text-paper hover:bg-spruce-deep"
-            >
-              Check current NPS conditions ↗
-            </a>
             {t.source_url && (
               <a
                 href={t.source_url}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-lg border border-line px-3 py-2 text-center text-sm font-medium text-ink hover:border-lichen"
+                className="rounded-lg bg-spruce px-3 py-2 text-center text-sm font-medium text-paper hover:bg-spruce-deep sm:col-span-2"
               >
-                Official NPS trail page ↗
+                Open on NPS.gov ↗
               </a>
             )}
+            <a
+              href={npsConditionsUrl(t.park_code)}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-lg border border-line px-3 py-2 text-center text-sm font-medium text-ink hover:border-lichen"
+            >
+              Check current conditions ↗
+            </a>
+            <ShareButton />
             <Link
-              to={`/best-time?park=${t.park_code}&activity=hiking`}
+              to={`/parks/${t.park_code}?${query}#hikes`}
               className="rounded-lg border border-line px-3 py-2 text-center text-sm font-medium text-ink hover:border-lichen sm:col-span-2"
             >
-              Best months to hike at {t.park_name.replace(" National Park", "")}
+              Back to {t.park_name.replace(" National Park", "")} hikes
             </Link>
           </div>
           {t.last_verified && <p className="text-xs text-ink-muted">Trail details last checked {t.last_verified}.</p>}

@@ -19,27 +19,32 @@ How a park is chosen
        preference never counts against a park.
     3. Reasons. Each result says in plain words why it matched.
 
-Scenery and wildlife come from the NPS park "topics". These describe what each park
-interprets, which is not always what visitors see: wildlife in particular is thin (no
-bears, moose or mountain goats are tagged anywhere). The labels say so on screen.
+Scenery and wildlife come from the NPS park "topics", which describe what each park
+interprets rather than what visitors see. A reviewed corrections file
+(app/data/label_corrections.json, see docs/audit/DATA_AUDIT.md) adds what the topics miss,
+including bears, moose, mountain goats and bighorn sheep, and removes what's misleading.
 Distances are straight-line ("as the crow flies"), not driving distances.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 
 import pandas as pd
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.database.models import Park, ParkFeatures
+from app.database.models import Park, ParkFeatures, Trail
 from app.models.schemas import Activity
 from app.services import model_store
 from app.services.climate_models import add_features
-from app.services.errors import ParkWiseError
+from app.services.errors import NotFoundError, ParkWiseError
+from app.services.photos import is_nps_credit
 from app.services.suitability import label_for, score_day
 
 # ---------- Choices offered to users ----------
@@ -51,8 +56,9 @@ SCENERY = {
     "lakes_rivers": ("Lakes & rivers", {"Lakes", "River and Riparian", "Water Trails"}),
     "waterfalls": ("Waterfalls", {"Waterfalls"}),
     "forests": ("Forests", {"Forests and Woodlands", "Coniferous Forests", "Deciduous Forests", "Rainforest"}),
-    "canyons": ("Canyons & rock formations", {"Canyons and Canyonlands", "Rock Landscapes and Features",
-                                              "Arches", "Plateaus and Mesas", "Buttes"}),
+    "canyons": ("Canyons", {"Canyons and Canyonlands"}),
+    "rock_formations": ("Rock formations & arches", {"Rock Landscapes and Features", "Arches",
+                                                     "Plateaus and Mesas", "Buttes"}),
     "dunes": ("Sand dunes", {"Dunes"}),
     "coasts": ("Coasts & islands", {"Oceans", "Coasts, Islands and Atolls", "Coral Reefs",
                                      "Estuaries and Mangroves"}),
@@ -68,12 +74,17 @@ WILDLIFE = {
     "elk": ("Elk", {"Elk"}),
     "bison": ("Bison", {"Bison"}),
     "wolves": ("Wolves", {"Wolves"}),
-    "wild_cats": ("Wild cats", {"Cats (wild)"}),
+    "wild_cats": ("Wild cats (rarely seen)", {"Cats (wild)"}),
     "whales": ("Whales", {"Whales"}),
-    "turtles": ("Sea turtles & tortoises", {"Tortoises and Turtles"}),
+    "turtles": ("Turtles & tortoises", {"Tortoises and Turtles"}),
     "alligators": ("Alligators & crocodiles", {"Alligators or Crocodiles"}),
     "wild_horses": ("Wild horses", {"Horses (wild)"}),
     "fish": ("Fish", {"Fish"}),
+    # NPS has no topics for these; parks get them only from the reviewed corrections file.
+    "bears": ("Bears", set()),
+    "moose": ("Moose", set()),
+    "mountain_goats": ("Mountain goats", set()),
+    "bighorn_sheep": ("Bighorn & Dall sheep", set()),
 }
 
 
@@ -165,8 +176,6 @@ DISTANCE_SCALE_MILES = 2000.0
 
 PHOTO_MAX_WIDTH = 640
 
-# Parks with a ParkMatch trail guide (Washington pilot).
-TRAIL_GUIDE_PARKS = {"mora"}
 
 MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
                "August", "September", "October", "November", "December"]
@@ -254,6 +263,31 @@ def matched_keys(topics: list[str], choices: dict) -> list[str]:
     return [key for key, (_label, names) in choices.items() if present & names]
 
 
+# Reviewed additions and removals on top of the NPS topics; each entry names its NPS source.
+CORRECTIONS_FILE = Path(__file__).resolve().parents[1] / "data" / "label_corrections.json"
+
+
+@lru_cache(maxsize=1)
+def corrections() -> dict[tuple[str, str], dict[str, set[str]]]:
+    """{(park_code, "scenery" | "wildlife"): {"add": {...}, "remove": {...}}} from the corrections file."""
+    table: dict[tuple[str, str], dict[str, set[str]]] = {}
+    for entry in json.loads(CORRECTIONS_FILE.read_text(encoding="utf-8"))["corrections"]:
+        slot = table.setdefault((entry["park"], entry["kind"]), {"add": set(), "remove": set()})
+        slot[entry["action"]].add(entry["feature"])
+    return table
+
+
+def park_labels(park_code: str, topics: list[str]) -> tuple[list[str], list[str]]:
+    """Scenery and wildlife keys for a park: NPS topics, then the reviewed corrections."""
+    result = []
+    for kind, choices in (("scenery", SCENERY), ("wildlife", WILDLIFE)):
+        keys = set(matched_keys(topics, choices))
+        fix = corrections().get((park_code, kind), {"add": set(), "remove": set()})
+        keys = (keys | fix["add"]) - fix["remove"]
+        result.append([key for key in choices if key in keys])  # keep the choices' order
+    return result[0], result[1]
+
+
 def temperature_fit(temp_max_c: float, band: tuple[float, float]) -> float:
     low, high = band
     outside = max(0.0, low - temp_max_c, temp_max_c - high)
@@ -276,13 +310,23 @@ def _join(words: list[str]) -> str:
 def _photo(features: ParkFeatures) -> dict | None:
     """Only NPS-credited photos are shown; others need a rights check first."""
     credit = (features.image_credit or "").strip()
-    if not features.image_url or not credit.upper().startswith("NPS"):
+    if not features.image_url or not is_nps_credit(credit):
         return None
     url = features.image_url
     # nps.gov resizes on request; full-size originals can be several megabytes.
     if url.startswith("https://www.nps.gov/") and "?" not in url:
         url += f"?maxwidth={PHOTO_MAX_WIDTH}"
     return {"url": url, "alt": features.image_alt, "credit": credit}
+
+
+def best_months(monthly: pd.DataFrame, activity: Activity, top: int = 3) -> dict[str, list[int]]:
+    """The `top` months with the highest suitability for `activity`, per park, best first."""
+    ranked = monthly.sort_values(["park_code", activity.value, "month"], ascending=[True, False, True])
+    return {code: [int(m) for m in group["month"].head(top)] for code, group in ranked.groupby("park_code")}
+
+
+def parks_with_trails(db: Session) -> set[str]:
+    return set(db.scalars(select(Trail.park_code).distinct()))
 
 
 # ---------- Recommender ----------
@@ -315,8 +359,10 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
             "Park features haven't been loaded yet. From backend/, run `python -m scripts.load_park_features`."
         )
 
-    climate = monthly_climate()
-    climate = climate[climate["month"] == prefs.month].set_index("park_code")
+    all_months = monthly_climate()
+    best = best_months(all_months, activity)
+    climate = all_months[all_months["month"] == prefs.month].set_index("park_code")
+    trail_parks = parks_with_trails(db)
     origin_xy = START_CITIES.get(prefs.origin) if prefs.origin else None
     band = TEMPERATURE_BANDS[prefs.temperature][1] if prefs.temperature else None
     need_label, need_test = ACTIVITY_REQUIREMENT[activity]
@@ -371,11 +417,10 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
         parts = {"weather": weather_score}
         if band:
             parts["temperature"] = temperature_fit(float(month["temp_max"]), band)
-        scenery_all = matched_keys(features.topics, SCENERY)
+        scenery_all, wildlife_all = park_labels(code, features.topics)
         scenery_hit = [k for k in prefs.scenery if k in scenery_all]
         if prefs.scenery:
             parts["scenery"] = 100.0 * len(scenery_hit) / len(prefs.scenery)
-        wildlife_all = matched_keys(features.topics, WILDLIFE)
         wildlife_hit = [k for k in prefs.wildlife if k in wildlife_all]
         if prefs.wildlife:
             parts["wildlife"] = 100.0 * len(wildlife_hit) / len(prefs.wildlife)
@@ -396,8 +441,8 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
             reasons.append(f"NPS lists {_join(_labels(wildlife_hit, WILDLIFE)).lower()} here.")
         if miles is not None:
             reasons.append(f"About {miles:,.0f} miles from {prefs.origin} in a straight line.")
-        if code in TRAIL_GUIDE_PARKS:
-            reasons.append("ParkMatch trail guide available for this park.")
+        if code in trail_parks:
+            reasons.append("Hike suggestions and a trail map are available.")
 
         warnings = []
         if weather_label in ("Poor", "Fair"):
@@ -442,7 +487,8 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
             "vehicle_fee_usd": features.vehicle_fee_usd,
             "nps_url": features.nps_url,
             "photo": _photo(features),
-            "trail_guide": code in TRAIL_GUIDE_PARKS,
+            "trail_guide": code in trail_parks,
+            "best_months": best.get(code, []),
         })
 
     results.sort(key=lambda r: (-r["score"], r["park_name"]))
@@ -459,3 +505,82 @@ def recommend_parks(db: Session, prefs: ParkPreferences) -> dict:
         "nearest_beyond_limit": nearest_beyond,
         "notes": options()["notes"],
     }
+
+
+# ---------- One park, for the park page ----------
+
+def park_overview(db: Session, park_code: str, activity: Activity | str = Activity.hiking,
+                  origin: str | None = None) -> dict:
+    """
+    Everything the park page shows apart from live forecasts and trails: photo, fee, links,
+    scenery, wildlife, amenities, access, campground seasons, and typical weather with the
+    suitability score for `activity` in every month.
+    """
+    activity = Activity(activity)
+    code = park_code.strip().lower()
+    row = db.execute(
+        select(Park, ParkFeatures).outerjoin(ParkFeatures, ParkFeatures.park_code == Park.park_code)
+        .where(Park.park_code == code)
+    ).first()
+    if row is None:
+        raise NotFoundError(f"No park with code '{park_code}'.")
+    park, features = row
+
+    all_months = monthly_climate()
+    mine = all_months[all_months["park_code"] == code].sort_values("month")
+    months = [
+        {
+            "month": int(m.month),
+            "temp_max_c": round(float(m.temp_max), 1),
+            "temp_min_c": round(float(m.temp_min), 1),
+            "wet_probability": round(float(m.wet), 3),
+            "snow_probability": round(float(m.snow), 3),
+            "score": round(float(getattr(m, activity.value)), 1),
+            "label": label_for(float(getattr(m, activity.value))),
+        }
+        for m in mine.itertuples()
+    ]
+    origin_xy = START_CITIES.get(origin) if origin else None
+    trail_count = db.scalar(select(func.count()).select_from(Trail).where(Trail.park_code == code))
+
+    body = {
+        "park_code": code,
+        "park_name": park.park_name,
+        "state": park.state,
+        "latitude": park.latitude,
+        "longitude": park.longitude,
+        "description": park.description,
+        "activity": activity.value,
+        "months": months,
+        "best_months": best_months(mine, activity).get(code, []) if len(mine) else [],
+        "distance_miles": round(distance_miles(origin_xy, (park.latitude, park.longitude))) if origin_xy else None,
+        "origin": origin if origin_xy else None,
+        "trail_count": trail_count or 0,
+        "nps_url": f"https://www.nps.gov/{code}/index.htm",
+        "conditions_url": f"https://www.nps.gov/{code}/planyourvisit/conditions.htm",
+        "plan_visit_url": f"https://www.nps.gov/{code}/planyourvisit/index.htm",
+        "access": "no_road" if code in NO_ROAD_ACCESS else "island" if code in ISLAND_ACCESS else "road",
+        "access_note": NO_ROAD_ACCESS.get(code) or ISLAND_ACCESS.get(code),
+        "photo": None,
+        "vehicle_fee_usd": None,
+        "scenery": [],
+        "wildlife": [],
+        "amenities": [],
+        "campground_count": 0,
+        "campground_open_months": None,
+    }
+    if features is not None:
+        body.update({
+            "nps_url": features.nps_url or body["nps_url"],
+            "photo": _photo(features),
+            "vehicle_fee_usd": features.vehicle_fee_usd,
+            "scenery": _labels(park_labels(code, features.topics)[0], SCENERY),
+            "wildlife": _labels(park_labels(code, features.topics)[1], WILDLIFE),
+            "amenities": [label for key, (label, test) in AMENITIES.items()
+                          if key not in ("campground", "no_vehicle_fee")
+                          if key != "visitor_center" or features.visitor_center_count is not None
+                          if test(features, 1)],
+            "campground_count": features.campground_count,
+            "campground_open_months": features.campground_open_months,
+        })
+    return body

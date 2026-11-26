@@ -80,6 +80,8 @@ export const api = {
   modelPerformance: (opts) => request("/api/models/performance", opts),
   recommendOptions: (opts) => request("/api/recommend/options", opts),
   recommendParks: (body, opts) => request("/api/recommend/parks", { ...opts, method: "POST", body }),
+  parkOverview: (parkCode, { activity, origin } = {}, opts) =>
+    request(`/api/recommend/parks/${encodeURIComponent(parkCode)}`, { ...opts, params: { activity, origin } }),
   trailOptions: (opts) => request("/api/trails/options", opts),
   recommendTrails: (body, opts) => request("/api/trails/recommend", { ...opts, method: "POST", body }),
   parkTrails: (parkCode, opts) =>

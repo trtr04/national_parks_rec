@@ -200,3 +200,73 @@ def test_recommend_rejects_bad_input(client, payload):
     response = client.post("/api/recommend/parks", json=payload)
     assert response.status_code in (400, 422)
     assert response.json()["error"]["message"]
+
+
+# ---------- park page ----------
+
+def test_results_carry_best_months():
+    top = run(month=7)["results"][0]
+    assert len(top["best_months"]) == 3 and all(1 <= m <= 12 for m in top["best_months"])
+    assert top["trail_guide"] is False  # no trails loaded for the test parks here
+
+
+def test_park_overview(client):
+    body = client.get("/api/recommend/parks/TSTP", params={"activity": "camping", "origin": "San Francisco, CA"}).json()
+    assert body["park_code"] == "tstp" and body["activity"] == "camping"
+    assert [m["month"] for m in body["months"]] == list(range(1, 13))
+    assert all(0 <= m["score"] <= 100 and m["label"] for m in body["months"])
+    best = sorted(body["months"], key=lambda m: -m["score"])[0]["month"]
+    assert body["best_months"][0] == best
+    assert "Mountains & volcanoes" in body["scenery"] and "Elk" in body["wildlife"]
+    assert body["vehicle_fee_usd"] == 30.0 and body["photo"]["credit"] == "NPS Photo"
+    assert 150 < body["distance_miles"] < 250
+    assert body["conditions_url"].endswith("/tstp/planyourvisit/conditions.htm")
+    assert body["trail_count"] == 0
+
+
+def test_park_overview_unknown_park(client):
+    assert client.get("/api/recommend/parks/zzzz").status_code == 404
+
+
+def test_photo_falls_back_to_visitor_centers_and_campgrounds():
+    from scripts.load_park_features import choose_photo
+
+    private = {"url": "p.jpg", "credit": "Jane Doe Photography"}
+    park = {"images": [private, {"url": "n.jpg", "credit": "NPS / Ranger"}]}
+    assert choose_photo(park, [], [])["url"] == "n.jpg"  # skips the private first photo
+    vc = {"images": [{"url": "vc.jpg", "credit": "National Park Service"}]}
+    camp = {"images": [{"url": "camp.jpg", "credit": "NPS"}]}
+    assert choose_photo({"images": [private]}, [vc], [camp])["url"] == "vc.jpg"
+    assert choose_photo({"images": [private]}, [], [camp])["url"] == "camp.jpg"
+    assert choose_photo({"images": [private]}, [], []) == {}
+
+
+# ---------- label corrections ----------
+
+def test_corrections_file_is_valid_and_sourced():
+    from app.services.park_recommender import CORRECTIONS_FILE
+    import json as _json
+
+    entries = _json.loads(CORRECTIONS_FILE.read_text())["corrections"]
+    assert entries
+    for e in entries:
+        choices = rec.SCENERY if e["kind"] == "scenery" else rec.WILDLIFE
+        assert e["kind"] in ("scenery", "wildlife") and e["action"] in ("add", "remove")
+        assert e["feature"] in choices, e
+        assert e["source"].startswith("https://www.nps.gov/"), e
+        assert e["reason"]
+
+
+def test_corrections_add_and_remove(monkeypatch):
+    table = {("tstp", "scenery"): {"add": {"waterfalls"}, "remove": {"mountains"}},
+             ("tstp", "wildlife"): {"add": {"bears"}, "remove": set()}}
+    monkeypatch.setattr(rec, "corrections", lambda: table)
+    scenery, wildlife = rec.park_labels("tstp", ["Mountains", "Lakes", "Elk"])
+    assert scenery == ["lakes_rivers", "waterfalls"]  # choice order, mountains removed
+    assert wildlife == ["elk", "bears"]
+    assert rec.park_labels("tstv", ["Canyons and Canyonlands", "Arches"])[0] == ["canyons", "rock_formations"]
+
+
+def test_new_animal_choices_are_offered(client):
+    keys = {w["key"] for w in client.get("/api/recommend/options").json()["wildlife"]}
+    assert {"bears", "moose", "mountain_goats", "bighorn_sheep"} <= keys
